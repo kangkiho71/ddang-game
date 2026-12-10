@@ -1,0 +1,1251 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#14251a">
+<title>땅따먹기</title>
+<style>
+:root{--bg:#14251a;--panel:#1f3527;--panel2:#2b4a35;--text:#f3f7ef;--muted:#a9bba9;--accent:#ffcc33}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;overscroll-behavior:none}
+button{font:inherit;color:inherit}
+.hidden{display:none!important}
+
+/* ---------- 메뉴 ---------- */
+#menu{max-width:900px;margin:0 auto;padding:20px 16px 48px;position:relative}
+.muteFloat{position:absolute;top:14px;right:16px;background:var(--panel);border:1px solid #ffffff25;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+#menu h1{text-align:center;font-size:40px;margin:8px 0 2px;letter-spacing:2px}
+#menu .sub{text-align:center;color:var(--muted);margin:0 0 18px}
+.section{margin:22px 0}
+.section h2{font-size:18px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.section h2 .reroll{margin-left:auto;font-size:13px;background:var(--panel);border:1px solid #ffffff25;border-radius:999px;padding:5px 12px;cursor:pointer}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opt{background:var(--panel);border:2px solid transparent;border-radius:14px;padding:12px;cursor:pointer;text-align:left;transition:transform .1s}
+.opt:active{transform:scale(.97)}
+.opt.sel{border-color:var(--accent);background:var(--panel2)}
+.opt b{display:block;font-size:17px;margin-bottom:3px}
+.opt small{color:var(--muted);font-size:12.5px;line-height:1.35;display:block}
+.mapopt canvas{width:100%;border-radius:8px;display:block;margin-bottom:8px;image-rendering:pixelated}
+.chars{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.charopt{text-align:center;padding:10px 6px}
+.charopt .em{font-size:40px;line-height:1.2}
+.charopt .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.charopt .nmrow{font-weight:800;font-size:15px;margin-bottom:2px}
+.stat{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);margin-top:4px;text-align:left}
+.stat .k{width:38px;flex:none}
+.stat .bar10{flex:1;height:7px;border-radius:4px;background:#ffffff18;overflow:hidden}
+.stat .bar10 i{display:block;height:100%;border-radius:4px}
+.charopt .legs{font-size:11.5px;color:#dfe9dc;margin-top:6px;text-align:left}
+.charopt .legs b{display:inline;font-size:13px;margin:0}
+.charopt .cdesc{font-size:11.5px;color:var(--muted);margin-top:4px;min-height:2.6em;text-align:left}
+#startBtn{display:block;width:100%;max-width:420px;margin:26px auto 0;height:60px;border:none;border-radius:16px;
+  background:var(--accent);color:#2a2200;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 6px 0 #b38a00}
+#startBtn:active{transform:translateY(3px);box-shadow:0 3px 0 #b38a00}
+.howto{background:var(--panel);border-radius:14px;padding:12px 16px;color:#dfe9dc;font-size:14px;line-height:1.6}
+.howto ol{margin:4px 0;padding-left:20px}
+
+/* ---------- 게임 ---------- */
+#game{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"hud" "board" "ctrl"}
+.hud{grid-area:hud;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;
+  padding-top:calc(8px + env(safe-area-inset-top));background:#0f1d14}
+.pcard{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:12px;background:var(--panel);border:2px solid transparent;min-width:0;transition:border-color .2s,box-shadow .2s}
+.pcard.active{border-color:var(--accent);box-shadow:0 0 14px #ffcc3355}
+.pcard .em{font-size:30px;line-height:1}
+.pcard .nm{font-size:12px;color:var(--muted);white-space:nowrap}
+.pcard .pct{font-weight:800;font-size:20px;line-height:1.1}
+.pips{display:flex;gap:3px;margin-top:3px}
+.pips span{width:9px;height:9px;border-radius:50%;background:#ffffff2a}
+.pips span.on{background:var(--accent)}
+.pips .reach{font-style:normal;font-size:10.5px;color:var(--muted);margin-left:3px;line-height:9px}
+.center-info{text-align:center;font-size:12px;color:var(--muted);min-width:0;flex:1}
+#turnText{font-weight:800;color:var(--text);font-size:16px}
+#menuBtn,#muteBtn{background:none;border:1px solid #ffffff30;border-radius:8px;padding:2px 10px;font-size:12px;margin-top:4px;cursor:pointer;color:var(--muted)}
+.board{grid-area:board;position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:6px;touch-action:none}
+#cv{border-radius:10px;box-shadow:0 6px 24px #000a;touch-action:none;cursor:crosshair}
+.ctrl{grid-area:ctrl;display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 14px;
+  padding-bottom:calc(10px + env(safe-area-inset-bottom));background:#0f1d14}
+#dial{width:128px;height:128px;touch-action:none;cursor:grab;flex:none}
+.powerbox{flex:1;max-width:440px;display:flex;flex-direction:column;gap:8px;min-width:0}
+#hint{font-size:13px;color:var(--muted);min-height:18px}
+.bar{height:38px;border-radius:19px;background:#0007;border:2px solid #ffffff30;overflow:hidden;position:relative;cursor:pointer;touch-action:none}
+.bar .fill{position:absolute;top:0;bottom:0;left:0;width:0;background:linear-gradient(90deg,#4cd964 0%,#ffd60a 55%,#ff3b30 100%);
+  background-size:var(--bw,400px) 100%}
+.bar .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;text-shadow:0 1px 3px #000}
+.bar .ticks{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#ffffff30 calc(10% - 1px) 10%)}
+#actBtn{height:54px;border:none;border-radius:14px;font-size:19px;font-weight:800;background:var(--accent);color:#2a2200;cursor:pointer;box-shadow:0 4px 0 #b38a00}
+#actBtn.stop{background:#ff5a4e;color:#fff;box-shadow:0 4px 0 #a5281f}
+#actBtn:disabled{opacity:.4;cursor:default}
+@media (min-aspect-ratio:5/4) and (min-width:760px){
+  #game{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"hud hud" "board ctrl"}
+  .ctrl{flex-direction:column;justify-content:center;gap:22px}
+  .powerbox{width:100%;flex:none}
+  #dial{width:180px;height:180px}
+}
+@media (max-width:420px){ .pcard .nm{display:none} .pcard .em{font-size:24px} .pcard .pct{font-size:17px} #dial{width:112px;height:112px} }
+.toast{position:absolute;left:50%;top:14%;transform:translate(-50%,0);background:#000d;padding:10px 20px;border-radius:20px;
+  font-weight:800;font-size:17px;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;white-space:pre-line;text-align:center;width:max-content;max-width:92%;line-height:1.45;z-index:5}
+.toast.show{opacity:1;transform:translate(-50%,-8px)}
+.modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal .box{background:var(--panel);padding:26px 22px;border-radius:20px;text-align:center;width:100%;max-width:360px}
+.modal h2{font-size:30px;margin:0 0 10px}
+.modal .score{display:flex;justify-content:space-around;margin:16px 0 22px;font-size:15px}
+.modal .score b{display:block;font-size:26px}
+.modal button{width:100%;height:50px;border:none;border-radius:12px;font-size:17px;font-weight:800;margin-top:8px;cursor:pointer}
+.modal .primary{background:var(--accent);color:#2a2200}
+.modal .secondary{background:#ffffff18}
+</style>
+</head>
+<body>
+
+<!-- ================= 메뉴 화면 ================= -->
+<div id="menu">
+  <button class="muteFloat" id="muteBtn2"></button>
+  <h1>🪨 땅따먹기</h1>
+  <p class="sub">컴퓨터와 번갈아 돌을 튕겨 더 넓은 땅을 차지하세요!</p>
+
+  <div class="section">
+    <h2>① 난이도</h2>
+    <div class="opts" id="levelOpts"></div>
+  </div>
+
+  <div class="section">
+    <h2>② 지도 <button class="reroll" id="rerollBtn">🔄 새 지도 만들기</button></h2>
+    <div class="opts" id="mapOpts"></div>
+  </div>
+
+  <div class="section">
+    <h2>③ 내 캐릭터</h2>
+    <div class="opts chars" id="charOpts"></div>
+  </div>
+
+  <div class="section">
+    <h2>📖 게임 방법</h2>
+    <div class="howto">
+      <ol>
+        <li>새로 출발할 때마다(첫 번째 튕기기 전) <b>내 땅 어디든 눌러서</b>(또는 돌을 끌어서) 출발 위치를 정할 수 있어요.</li>
+        <li><b>360° 방향 다이얼</b>(또는 지도 위를 드래그)로 방향을 정합니다.</li>
+        <li><b>힘 조절</b>을 누르면 에너지 막대가 0 ↔ 최대를 오가요. 원하는 순간 <b>멈춰!</b>를 누르면 그만큼 이동합니다.</li>
+        <li>나 한 번, 컴퓨터 한 번 번갈아 튕깁니다. <b>3번 안에 내 땅으로 돌아오면</b> 지나온 길로 둘러싼 땅이 내 것!</li>
+        <li>⚔️ 상대 땅을 <b>건너가거나 둘러싸고</b> 3번 안에 성공하면 그 상대 땅도 내 것이 돼요.</li>
+        <li>✂️ 빼앗겨서 땅이 여러 조각으로 끊기면 <b>가장 큰 조각만 남고</b>, 작은 조각은 누구의 땅도 아닌 빈 땅이 돼요.</li>
+        <li>💀 <b>상대 땅 위에 멈추면 죽어요.</b> 경로 중간에 멈춰 있는 돌의 자리를 상대가 차지해도 죽어요. 죽으면 출발점으로 돌아갑니다.</li>
+        <li>물(바다·호수)에 빠지거나 3번 안에 못 돌아와도 실패. 산은 통과할 수 없어요.</li>
+        <li>🐾 캐릭터마다 능력치가 달라요. <b>멀리 가는 캐릭터</b>일수록 에너지 막대가 <b>빨라서</b> 조절이 어렵고, 가까이 가는 캐릭터는 막대가 느려서 정확하게 맞추기 쉬워요.</li>
+        <li>💧 <b>지구력</b>: 한 번 출발하면 2번째, 3번째 이동은 지쳐서 갈 수 있는 거리가 줄어들어요. 지구력이 높을수록 덜 줄어요. (점선 원 = 이번에 갈 수 있는 최대 거리)</li>
+        <li>기회를 다 쓰거나 누군가 땅의 50%를 넘기면 게임 끝!</li>
+      </ol>
+      PC: ← → 방향키로 방향, 스페이스바로 힘 조절/멈춤, M 키로 소리 켜기/끄기
+    </div>
+  </div>
+
+  <button id="startBtn">게임 시작 ▶</button>
+</div>
+
+<!-- ================= 게임 화면 ================= -->
+<div id="game" class="hidden">
+  <div class="hud">
+    <div class="pcard" id="pc1">
+      <div class="em"></div>
+      <div><div class="nm"></div><div class="pct">0%</div><div class="pips"><span></span><span></span><span></span><em class="reach"></em></div></div>
+    </div>
+    <div class="center-info">
+      <div id="turnText">나의 차례</div>
+      <div id="movesText"></div>
+      <button id="menuBtn">☰ 메뉴</button> <button id="muteBtn"></button>
+    </div>
+    <div class="pcard" id="pc2">
+      <div class="em"></div>
+      <div><div class="nm"></div><div class="pct">0%</div><div class="pips"><span></span><span></span><span></span><em class="reach"></em></div></div>
+    </div>
+  </div>
+  <div class="board" id="board">
+    <canvas id="cv"></canvas>
+    <div class="toast" id="toast"></div>
+  </div>
+  <div class="ctrl">
+    <canvas id="dial"></canvas>
+    <div class="powerbox">
+      <div id="hint"></div>
+      <div class="bar" id="bar"><div class="fill" id="fill"></div><div class="ticks"></div><div class="lbl" id="barLbl">힘 0%</div></div>
+      <button id="actBtn">💪 힘 조절 시작</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 결과 ================= -->
+<div class="modal hidden" id="result">
+  <div class="box">
+    <h2 id="resTitle"></h2>
+    <div id="resSub" style="color:var(--muted)"></div>
+    <div class="score">
+      <div><span id="resEm1"></span> 나<b id="resP1"></b></div>
+      <div><span id="resEm2"></span> 컴퓨터<b id="resP2"></b></div>
+    </div>
+    <button class="primary" id="againBtn">같은 지도로 다시 하기</button>
+    <button class="secondary" id="toMenuBtn">메뉴로</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* =====================================================================
+   기본 설정
+   ===================================================================== */
+let W = 96, H = 64;            // 지도 격자 크기 (칸) — 세로 화면이면 64×96으로 바뀜
+const CS = 10;                 // 오프스크린 렌더링 시 한 칸의 픽셀
+const MOVES_TOTAL = 30;        // 한 사람당 튕기기 기회
+const POWER_PERIOD = 1500;     // 기준 에너지 막대 왕복 시간(ms) — AI 오차 계산용
+const WIN_PCT = 0.5;
+const LAND = 0, WATER = 1, MOUNT = 2;
+let BASES = [];
+// 화면 방향에 맞춰 지도 가로/세로 결정 (전체 칸 수는 같음)
+function setDims(portrait) {
+  if (portrait) { W = 64; H = 96; } else { W = 96; H = 64; }
+  BASES = [null, { x: 11.5, y: H - 11.5 }, { x: W - 11.5, y: 11.5 }];
+}
+const isPortrait = () => typeof window !== 'undefined' && window.innerHeight > window.innerWidth * 1.05;
+setDims(false);
+const HOME_R = 5.5;
+
+// 능력치 (10점 만점, 거리 + 지구력 = 11 로 균형)
+//  거리(range)  : 힘 100%일 때 첫 번째 이동 거리. 멀리 갈수록 에너지 막대가 빨라서 조절이 어려워요.
+//  지구력(stamina): 두 번째·세 번째 이동 때 거리가 얼마나 유지되는지.
+const CHARS = [
+  { id: 'rabbit',  emoji: '🐰', name: '토끼',   color: '#e8559a', range: 9, stamina: 2, desc: '번개 같은 첫 점프, 금방 지쳐요' },
+  { id: 'tiger',   emoji: '🐯', name: '호랑이', color: '#f08a24', range: 8, stamina: 3, desc: '힘이 세지만 막대가 빨라요' },
+  { id: 'fox',     emoji: '🦊', name: '여우',   color: '#d93a2b', range: 7, stamina: 4, desc: '날렵하고 균형 잡힌 사냥꾼' },
+  { id: 'unicorn', emoji: '🦄', name: '유니콘', color: '#8a4fd8', range: 6, stamina: 5, desc: '딱 중간, 누구나 쉽게' },
+  { id: 'panda',   emoji: '🐼', name: '판다',   color: '#2d2d2d', range: 5, stamina: 6, desc: '느긋하지만 꾸준해요' },
+  { id: 'bear',    emoji: '🐻', name: '곰',     color: '#8b4a1c', range: 4, stamina: 7, desc: '지치지 않는 끈기' },
+  { id: 'penguin', emoji: '🐧', name: '펭귄',   color: '#2a6fdb', range: 3, stamina: 8, desc: '짧지만 정확하게 콕콕' },
+  { id: 'chick',   emoji: '🐥', name: '병아리', color: '#e6b800', range: 2, stamina: 9, desc: '아주 느린 막대로 정밀 조준' },
+];
+for (const c of CHARS) {
+  c.maxD = 22 + 1.8 * c.range;                  // 첫 이동 최대 거리 (약 26~38칸)
+  c.period = Math.round(2400 - 170 * (c.range - 1)); // 막대 왕복 시간 (병아리 2230ms ~ 토끼 1040ms)
+  c.ret = 0.6 + 0.04 * c.stamina;               // 다음 이동마다 거리 유지 비율 (68%~96%)
+}
+// 이번(k번째, 0부터) 이동에서 힘 100%일 때 갈 수 있는 거리
+const reachK = (ch, k) => ch.maxD * Math.pow(ch.ret, k);
+const reachOf = p => reachK(p.ch, p.path.length);
+
+// AI 난이도: N=검토하는 계획 수, angSd/powSd=조준 오차, riskW=위험 회피 정도
+const LEVELS = {
+  easy:   { name: '초급', desc: '컴퓨터가 서툴러요. 자주 빗나가요.',        N: 10,  riskW: 0,   angSd: 15,  powSd: 0.15,  randomChance: 0.3,  dmin: 1 },
+  normal: { name: '중급', desc: '적당히 계획하고 가끔 실수해요.',            N: 50,  riskW: 0.6, angSd: 7,   powSd: 0.07,  randomChance: 0.06, dmin: 2 },
+  hard:   { name: '고급', desc: '넓은 땅을 노리고 정확하게 튕겨요.',         N: 160, riskW: 1.2, angSd: 3,   powSd: 0.03,  randomChance: 0,    dmin: 2 },
+  pro:    { name: '프로', desc: '최적의 경로를 찾고 거의 실수하지 않아요.',  N: 420, riskW: 2,   angSd: 1,   powSd: 0.01,  randomChance: 0,    dmin: 2 },
+};
+
+const MAPS = {
+  plain: { name: '🌾 평야',       desc: '육지만 있는 넓은 들판' },
+  sea:   { name: '🏝️ 바다와 섬',  desc: '육지와 바다가 섞여 있어요. 바다에 빠지면 실패!' },
+  mount: { name: '⛰️ 산과 호수',  desc: '산은 막혀서 지나갈 수 없고, 호수에 빠지면 실패!' },
+};
+
+/* =====================================================================
+   지도 생성 (시드 기반 노이즈)
+   ===================================================================== */
+function hash2(ix, iy, s) {
+  let h = (Math.imul(ix, 374761393) + Math.imul(iy, 668265263) + Math.imul(s, 1442695041)) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+}
+function vnoise(x, y, s) {
+  const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
+  const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+  const a = hash2(ix, iy, s), b = hash2(ix + 1, iy, s), c = hash2(ix, iy + 1, s), d = hash2(ix + 1, iy + 1, s);
+  return (a + (b - a) * sx) + ((c + (d - c) * sx) - (a + (b - a) * sx)) * sy;
+}
+function fbm(x, y, s) {
+  let v = 0, amp = 0.5, f = 1, norm = 0;
+  for (let o = 0; o < 4; o++) { v += amp * vnoise(x * f, y * f, s + o * 101); norm += amp; amp *= 0.5; f *= 2; }
+  return v / norm;
+}
+function generateMap(type, seed) {
+  const t = new Uint8Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const cx = x + 0.5, cy = y + 0.5;
+    const db = Math.min(Math.hypot(cx - BASES[1].x, cy - BASES[1].y), Math.hypot(cx - BASES[2].x, cy - BASES[2].y));
+    const clear = Math.max(0, (14 - db) / 14);
+    let v = LAND;
+    if (type === 'sea') {
+      if (fbm(x / 18, y / 18, seed) + clear * 0.4 < 0.44) v = WATER;
+    } else if (type === 'mount') {
+      const m = fbm(x / 14, y / 14, seed) - clear * 0.4;
+      const l = fbm(x / 16, y / 16, seed + 9173) + clear * 0.4;
+      if (m > 0.62) v = MOUNT; else if (l < 0.35) v = WATER;
+    }
+    if (db < HOME_R + 2) v = LAND;
+    t[y * W + x] = v;
+  }
+  return t;
+}
+
+/* =====================================================================
+   공용 유틸
+   ===================================================================== */
+const rnd = Math.random;
+function gauss() { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const idxOf = (x, y) => (y | 0) * W + (x | 0);
+const cellCenter = i => ({ x: (i % W) + 0.5, y: ((i / W) | 0) + 0.5 });
+function tri(t, period) { const ph = (Math.max(0, t) % period) / period; return ph < 0.5 ? ph * 2 : 2 - ph * 2; }
+function angDiff(a, b) { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; }
+function hexA(hex, a) {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+function shade(hex, f) { // f<0 어둡게, f>0 밝게
+  const n = parseInt(hex.slice(1), 16);
+  const ch = s => { let c = (n >> s) & 255; c = f < 0 ? c * (1 + f) : c + (255 - c) * f; return Math.round(c); };
+  return `rgb(${ch(16)},${ch(8)},${ch(0)})`;
+}
+// 다중 출발점 BFS 거리 (4방향)
+function distField(isSrc) {
+  const d = new Int16Array(W * H).fill(-1), q = new Int32Array(W * H);
+  let h = 0, t = 0;
+  for (let i = 0; i < W * H; i++) if (isSrc(i)) { d[i] = 0; q[t++] = i; }
+  while (h < t) {
+    const i = q[h++], x = i % W, y = (i / W) | 0, nd = d[i] + 1;
+    if (x > 0 && d[i - 1] < 0) { d[i - 1] = nd; q[t++] = i - 1; }
+    if (x < W - 1 && d[i + 1] < 0) { d[i + 1] = nd; q[t++] = i + 1; }
+    if (y > 0 && d[i - W] < 0) { d[i - W] = nd; q[t++] = i - W; }
+    if (y < H - 1 && d[i + W] < 0) { d[i + W] = nd; q[t++] = i + W; }
+  }
+  return d;
+}
+
+/* =====================================================================
+   게임 상태
+   ===================================================================== */
+let G = null;   // 현재 게임
+let terrain = new Uint8Array(W * H);
+let owner = new Uint8Array(W * H);   // 0=없음, 1=나, 2=컴퓨터
+let totalLand = 1;
+
+// 돌 이동 시뮬레이션: 산에 막히면 그 앞에서 멈춤, 지도 끝에서도 멈춤
+function sim(from, ang, dist) {
+  const dx = Math.cos(ang), dy = Math.sin(ang), step = 0.2;
+  let x = from.x, y = from.y, tr = 0, blocked = null;
+  while (tr < dist - 1e-6) {
+    const s = Math.min(step, dist - tr), nx = x + dx * s, ny = y + dy * s;
+    if (nx < 0.3 || ny < 0.3 || nx > W - 0.3 || ny > H - 0.3) { blocked = 'edge'; break; }
+    if (terrain[idxOf(nx, ny)] === MOUNT) { blocked = 'mount'; break; }
+    x = nx; y = ny; tr += s;
+  }
+  return { x, y, blocked };
+}
+
+function inPoly(x, y, pts) {
+  let inside = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const xi = pts[i].x, yi = pts[i].y, xj = pts[j].x, yj = pts[j].y;
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+// 다각형(경로)으로 둘러싼 칸 + 경로가 지나간 칸 중 '내 땅이 아닌 육지'(빈 땅, 상대 땅) 계산.
+// apply=true면 실제로 차지. 빼앗은 상대 땅 칸 수는 claimStolen에 남김.
+let claimStolen = 0;
+const _mark = new Uint8Array(W * H);
+function claim(pts, me, apply) {
+  let minX = W, minY = H, maxX = 0, maxY = 0;
+  for (const p of pts) { minX = Math.min(minX, p.x); minY = Math.min(minY, p.y); maxX = Math.max(maxX, p.x); maxY = Math.max(maxY, p.y); }
+  const list = [];
+  const add = i => { if (!_mark[i] && terrain[i] === LAND && owner[i] !== me) { _mark[i] = 1; list.push(i); } };
+  for (let y = Math.max(0, Math.floor(minY)); y <= Math.min(H - 1, Math.floor(maxY)); y++)
+    for (let x = Math.max(0, Math.floor(minX)); x <= Math.min(W - 1, Math.floor(maxX)); x++)
+      if (inPoly(x + 0.5, y + 0.5, pts)) add(y * W + x);
+  for (let k = 0; k < pts.length; k++) {         // 경로 선 위의 칸도 포함
+    const a = pts[k], b = pts[(k + 1) % pts.length], n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) * 3) + 1;
+    for (let s = 0; s <= n; s++) { const t = s / n; add(idxOf(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)); }
+  }
+  let stolen = 0;
+  for (const i of list) { _mark[i] = 0; if (owner[i] !== 0) stolen++; if (apply) owner[i] = me; }
+  claimStolen = stolen;
+  return list.length;
+}
+function countOwned(me) { let c = 0; for (let i = 0; i < W * H; i++) if (owner[i] === me) c++; return c; }
+
+// id의 땅이 여러 조각으로 끊겼으면 가장 큰 조각만 남기고 나머지는 빈 땅으로. 비워진 칸 수 반환.
+function pruneSmall(id) {
+  const comp = new Int32Array(W * H).fill(-1), q = new Int32Array(W * H), sizes = [];
+  for (let s0 = 0; s0 < W * H; s0++) {
+    if (owner[s0] !== id || comp[s0] >= 0) continue;
+    const c = sizes.length; let h = 0, t = 0;
+    q[t++] = s0; comp[s0] = c;
+    while (h < t) {
+      const i = q[h++], x = i % W;
+      const nb = [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W];
+      for (const j of nb) if (j >= 0 && j < W * H && owner[j] === id && comp[j] < 0) { comp[j] = c; q[t++] = j; }
+    }
+    sizes.push(t);
+  }
+  if (sizes.length <= 1) return 0;
+  let big = 0; sizes.forEach((v, k) => { if (v > sizes[big]) big = k; });
+  let freed = 0;
+  for (let i = 0; i < W * H; i++) if (owner[i] === id && comp[i] !== big) { owner[i] = 0; freed++; }
+  return freed;
+}
+function nearestOwn(id, pt) {
+  let best = null, bd = Infinity;
+  for (let i = 0; i < W * H; i++) if (owner[i] === id) {
+    const c = cellCenter(i), d = (c.x - pt.x) ** 2 + (c.y - pt.y) ** 2;
+    if (d < bd) { bd = d; best = c; }
+  }
+  return best;
+}
+// p가 경로 pts로 땅을 차지함. q = 상대 플레이어.
+function applyCapture(p, q, pts) {
+  const gain = claim(pts, p.id, true), stolen = claimStolen;
+  const freed = stolen ? pruneSmall(q.id) : 0;
+  let died = false, moved = false;
+  // 경로 중간에 있던 상대 돌의 자리를 차지하면 → 상대 돌은 죽음
+  if (q.path.length && owner[idxOf(q.pos.x, q.pos.y)] === p.id) { died = true; q.pos = { ...q.start }; q.path = []; }
+  // 상대의 출발점이 더 이상 상대 땅이 아니면 → 남은 상대 땅의 가장 가까운 곳으로 옮김
+  if (owner[idxOf(q.start.x, q.start.y)] !== q.id) {
+    const c = nearestOwn(q.id, q.start);
+    if (c) { q.start = { ...c }; q.pos = { ...c }; q.path = []; moved = true; }
+  }
+  return { gain, stolen, freed, died, moved };
+}
+
+/* =====================================================================
+   컴퓨터 AI
+   ===================================================================== */
+function aiDecide(p) {
+  const L = LEVELS[G.level], me = p.id, opp = 3 - me;
+  const depth = distField(i => owner[i] !== me);
+  let homes = [];
+  for (let i = 0; i < W * H; i++) if (owner[i] === me && depth[i] >= L.dmin) homes.push(i);
+  if (!homes.length) for (let i = 0; i < W * H; i++) if (owner[i] === me) homes.push(i);
+  if (homes.length > 350) { // 계산량 줄이기 위해 표본 추출
+    for (let i = homes.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0; [homes[i], homes[j]] = [homes[j], homes[i]]; }
+    homes = homes.slice(0, 350);
+  }
+  const val = pts => claim(pts, me, false) + claimStolen;   // 빼앗은 칸은 2배 가치(나 +1, 상대 -1)
+  const neutral = pt => { const i = idxOf(pt.x, pt.y); return terrain[i] === LAND && owner[i] === 0; };
+  const R = k => reachK(p.ch, k);                                    // k번째 이동의 최대 거리
+  const powSd = L.powSd * (POWER_PERIOD / p.ch.period);   // 막대가 빠른 캐릭터는 AI도 오차가 커짐
+  const errR = (d, Rk) => d * L.angSd * Math.PI / 180 + powSd * Rk;
+  const hazard = (pt, r) => {               // 착지 지점 주변의 위험(물/상대 땅) 비율
+    r = clamp(r * 1.3, 0.8, 6);
+    let bad = 0, tot = 0;
+    for (let y = Math.floor(pt.y - r); y <= pt.y + r; y++) for (let x = Math.floor(pt.x - r); x <= pt.x + r; x++) {
+      if ((x + 0.5 - pt.x) ** 2 + (y + 0.5 - pt.y) ** 2 > r * r) continue;
+      tot++;
+      if (x < 0 || y < 0 || x >= W || y >= H) continue;
+      const i = y * W + x;
+      if (terrain[i] === WATER || owner[i] === opp) bad++;
+    }
+    return tot ? bad / tot : 0;
+  };
+  const findHome = (q, Rk) => {             // q에서 (최대 Rk 거리로) 안전하게 돌아갈 수 있는 내 땅
+    const c = [];
+    for (const i of homes) {
+      const h = cellCenter(i), d = Math.hypot(h.x - q.x, h.y - q.y);
+      if (d > Rk * 0.96 || d < 0.5) continue;
+      c.push({ x: h.x, y: h.y, d, s: Math.min(depth[i], L.dmin + 3) * 1.2 - d * 0.06 });
+    }
+    c.sort((a, b) => b.s - a.s);
+    for (let k = 0; k < Math.min(8, c.length); k++) {
+      const h = c[k], r = sim(q, Math.atan2(h.y - q.y, h.x - q.x), h.d);
+      if (owner[idxOf(r.x, r.y)] === me) return h;
+    }
+    return null;
+  };
+  const randomShot = () => ({ angle: rnd() * Math.PI * 2, power: 0.25 + rnd() * 0.7 });
+
+  let target = null;
+  if (p.path.length === 0) {
+    if (rnd() < L.randomChance) return finish(randomShot());
+    // 출발점 후보: 빈 땅과 맞닿은 내 땅 가장자리
+    let bound = [];
+    for (let i = 0; i < W * H; i++) {
+      if (owner[i] !== me) continue;
+      const x = i % W, y = (i / W) | 0;
+      const nb = [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, y > 0 ? i - W : -1, y < H - 1 ? i + W : -1];
+      if (nb.some(j => j >= 0 && terrain[j] === LAND && owner[j] !== me)) bound.push(i);
+    }
+    if (!bound.length) bound = homes;
+    let best = null;
+    for (let n = 0; n < L.N; n++) {
+      const S = cellCenter(bound[(rnd() * bound.length) | 0]);
+      const a1 = rnd() * Math.PI * 2, d1 = (0.3 + 0.67 * rnd()) * R(0);
+      const r1 = sim(S, a1, d1);
+      if (!neutral(r1)) continue;
+      const f1 = hazard(r1, errR(d1, R(0)));
+      const h1 = findHome(r1, R(1));                               // 2번 만에 돌아오는 계획
+      if (h1) {
+        const sc = val([S, r1, h1]) * Math.max(0, 1 - L.riskW * 0.5 * f1);
+        if (!best || sc > best.sc) best = { sc, S, a: a1, d: d1 };
+      }
+      const a2 = rnd() * Math.PI * 2, d2 = (0.3 + 0.67 * rnd()) * R(1);   // 3번 만에 돌아오는 계획
+      const r2 = sim(r1, a2, d2);
+      if (!neutral(r2)) continue;
+      const h2 = findHome(r2, R(2));
+      if (!h2) continue;
+      const sc = val([S, r1, r2, h2]) * Math.max(0, 1 - L.riskW * 0.5 * (f1 + hazard(r2, errR(d2, R(1)))));
+      if (!best || sc > best.sc) best = { sc, S, a: a1, d: d1 };
+    }
+    if (!best || best.sc <= 0) return finish(randomShot());
+    p.pos = { x: best.S.x, y: best.S.y }; p.start = { x: best.S.x, y: best.S.y };
+    return finish({ angle: best.a, power: best.d / R(0) });
+  }
+  if (p.path.length === 1) {
+    const S = p.start, q = p.pos;
+    let best = null;
+    const h0 = findHome(q, R(1));
+    if (h0) best = { sc: val([S, q, h0]), t: h0 };
+    for (let n = 0; n < L.N; n++) {
+      const a2 = rnd() * Math.PI * 2, d2 = (0.3 + 0.67 * rnd()) * R(1);
+      const r2 = sim(q, a2, d2);
+      if (!neutral(r2)) continue;
+      const h = findHome(r2, R(2));
+      if (!h) continue;
+      const sc = val([S, q, r2, h]) * Math.max(0, 1 - L.riskW * 0.5 * hazard(r2, errR(d2, R(1))));
+      if (!best || sc > best.sc) best = { sc, t: r2 };
+    }
+    target = best ? best.t : null;
+  } else {
+    target = findHome(p.pos, R(2));
+  }
+  if (!target) {  // 어쩔 수 없으면 가장 가까운 내 땅으로
+    let bd = 1e9;
+    for (let i = 0; i < W * H; i++) if (owner[i] === me) {
+      const c = cellCenter(i), d = Math.hypot(c.x - p.pos.x, c.y - p.pos.y);
+      if (d < bd) { bd = d; target = c; }
+    }
+  }
+  const dx = target.x - p.pos.x, dy = target.y - p.pos.y;
+  return finish({ angle: Math.atan2(dy, dx), power: Math.min(1, Math.hypot(dx, dy) / R(p.path.length)) });
+
+  function finish(shot) { // 난이도에 따른 조준 오차 추가
+    return { angle: shot.angle + gauss() * L.angSd * Math.PI / 180, power: clamp(shot.power + gauss() * powSd, 0.02, 1) };
+  }
+}
+
+/* =====================================================================
+   게임 진행
+   ===================================================================== */
+function newGame(cfg) {
+  setDims(cfg.portrait);
+  terrain = generateMap(cfg.map, cfg.seed);
+  owner = new Uint8Array(W * H);
+  totalLand = 0;
+  for (let i = 0; i < W * H; i++) if (terrain[i] === LAND) totalLand++;
+  for (let id = 1; id <= 2; id++) for (let i = 0; i < W * H; i++) {
+    const c = cellCenter(i);
+    if (terrain[i] === LAND && Math.hypot(c.x - BASES[id].x, c.y - BASES[id].y) <= HOME_R) owner[i] = id;
+  }
+  const myChar = CHARS.find(c => c.id === cfg.char);
+  const others = CHARS.filter(c => c.id !== cfg.char);
+  const aiChar = others[(rnd() * others.length) | 0];
+  const mk = (id, ch, isAI) => {
+    const b = BASES[id];
+    return { id, ch, isAI, pos: { ...b }, start: { ...b }, path: [], movesLeft: MOVES_TOTAL,
+      angle: Math.atan2(H / 2 - b.y, W / 2 - b.x), owned: 0 };
+  };
+  G = { cfg, level: cfg.level, players: [null, mk(1, myChar, false), mk(2, aiChar, true)],
+    current: 1, phase: 'aim', power: 0, anim: null, fx: [], flash: null, over: false };
+  renderTerrain();
+  renderOwner();
+  setupHud();
+  updateHud();
+  resize();
+  setPhaseUI();
+  toast('나의 차례! 방향을 정하고 힘을 조절하세요');
+}
+
+function launch(p, angle, power) {
+  SFX.chargeStop(); SFX.play('launch', 0, power);
+  const r = sim(p.pos, angle, power * reachOf(p));
+  const dist = Math.hypot(r.x - p.pos.x, r.y - p.pos.y);
+  G.phase = 'moving';
+  G.anim = { p, from: { ...p.pos }, to: { x: r.x, y: r.y }, t0: performance.now(), dur: 260 + dist * 24, blocked: r.blocked };
+  setPhaseUI();
+}
+
+function resolveMove(p, blocked) {
+  p.movesLeft--;
+  const i = idxOf(p.pos.x, p.pos.y), opp = 3 - p.id, who = p.isAI ? '컴퓨터' : '';
+  if (blocked === 'mount') { addFx('ring', p.pos, '#9a8a78'); SFX.play('bump'); }
+  else if (terrain[i] !== WATER) SFX.play('land');
+  if (terrain[i] === WATER) { addFx('splash', p.pos, '#bfe6ff'); SFX.play('splash'); return fail(p, `💦 풍덩! ${who ? who + '가 ' : ''}물에 빠졌어요`); }
+  if (owner[i] === opp) { addFx('ring', p.pos, '#ff4444'); SFX.play('death', 0.08); return fail(p, `💀 ${who ? who + '가 ' : ''}상대 땅에 멈춰서 죽었어요`); }
+  if (owner[i] === p.id) {
+    if (p.path.length === 0) { p.start = { ...p.pos }; toast(`${who ? who + ': ' : ''}내 땅 안에서 이동`); return; }
+    const pts = [p.start, ...p.path, { ...p.pos }];
+    const q = G.players[opp];
+    const r = applyCapture(p, q, pts);
+    G.flash = { pts, color: p.ch.color, t0: performance.now() };
+    addFx('ring', p.pos, p.ch.color);
+    if (r.died) addFx('ring', q.pos, '#ff4444');
+    p.path = []; p.start = { ...p.pos };
+    renderOwner();
+    if (!p.isAI) SFX.play(r.stolen ? 'steal' : r.gain > 0 ? 'claim' : 'empty', 0.12);
+    else SFX.play(r.stolen ? 'lost' : r.gain > 0 ? 'aiClaim' : 'empty', 0.12);
+    if (r.died) SFX.play(p.isAI ? 'death' : 'kill', 0.55);
+    const pc = n => (n / totalLand * 100).toFixed(1) + '%';
+    const m = [];
+    if (!p.isAI) {
+      m.push(r.gain > 0 ? `🎉 +${pc(r.gain)} 땅 차지!` : '둘러싼 땅이 없어요');
+      if (r.stolen) m.push(`⚔️ 상대 땅 ${pc(r.stolen)} 빼앗음`);
+      if (r.freed) m.push(`✂️ 끊긴 상대 땅 ${pc(r.freed)}는 빈 땅으로`);
+      if (r.died) m.push('💀 컴퓨터 돌이 내 땅에 갇혀 죽었어요');
+    } else {
+      m.push(r.gain > 0 ? `🤖 컴퓨터 +${pc(r.gain)} 땅 차지` : '🤖 컴퓨터: 둘러싼 땅이 없어요');
+      if (r.stolen) m.push(`😱 내 땅 ${pc(r.stolen)} 빼앗김`);
+      if (r.freed) m.push(`✂️ 끊긴 내 땅 ${pc(r.freed)}가 빈 땅이 됐어요`);
+      if (r.died) m.push('💀 내 돌이 컴퓨터 땅에 갇혀 죽었어요');
+      else if (r.moved) m.push('📍 내 출발점이 남은 땅으로 옮겨졌어요');
+    }
+    toast(m.join('\n'));
+    return;
+  }
+  p.path.push({ ...p.pos });
+  if (p.path.length >= 3) { SFX.play('fail', 0.15); return fail(p, `😵 ${who ? who + '가 ' : ''}3번 안에 못 돌아왔어요`); }
+}
+function fail(p, msg) {
+  p.pos = { ...p.start }; p.path = [];
+  toast(msg);
+}
+
+function nextTurn() {
+  updateHud();
+  if (checkEnd()) return;
+  const nxt = 3 - G.current;
+  G.current = G.players[nxt].movesLeft > 0 ? nxt : G.current;
+  const p = G.players[G.current];
+  if (p.isAI) startAI(); else { G.phase = 'aim'; G.power = 0; SFX.play('myTurn'); }
+  updateHud();
+  setPhaseUI();
+}
+function checkEnd() {
+  const [, a, b] = G.players;
+  a.owned = countOwned(1); b.owned = countOwned(2);
+  if ((a.movesLeft <= 0 && b.movesLeft <= 0) || a.owned / totalLand > WIN_PCT || b.owned / totalLand > WIN_PCT || a.owned === 0 || b.owned === 0) {
+    G.over = true; G.phase = 'over'; setPhaseUI();
+    const g = G;
+    setTimeout(() => { if (G === g) showResult(); }, 700);
+    return true;
+  }
+  return false;
+}
+
+function startAI() {
+  G.phase = 'aiThink'; G.power = 0;
+  const g = G;
+  setTimeout(() => {
+    if (G !== g || G.over) return;
+    const p = G.players[G.current];
+    const d = aiDecide(p);
+    G.ai = { from: p.angle, to: p.angle + angDiff(p.angle, d.angle), power: d.power, t0: performance.now(), dur: 650 };
+    G.phase = 'aiAim';
+    setPhaseUI();
+  }, 550);
+}
+
+/* =====================================================================
+   렌더링
+   ===================================================================== */
+const terrainCv = document.createElement('canvas');
+const ownerCv = document.createElement('canvas');
+const myMaskCv = document.createElement('canvas');   // 내 땅 강조(출발 위치 고를 때)
+
+function terrainColor(t, x, y, seed, wd, md, ld) {
+  const n = hash2(x, y, seed + 5), i = y * W + x;
+  if (t === WATER) { const d = Math.min(wd[i], 7); return `hsl(${203 + d},${62 + d * 2}%,${63 - d * 4.5 + n * 3}%)`; }
+  if (t === MOUNT) {
+    const d = md[i];
+    if (d >= 4) return `hsl(210,10%,${88 + n * 7}%)`;
+    return `hsl(${28 + n * 6},${20 - d * 2}%,${36 + d * 7 + n * 5}%)`;
+  }
+  if (ld[i] === 1) return `hsl(45,${50 + n * 10}%,${70 + n * 6}%)`;          // 모래사장
+  const g = fbm(x / 9, y / 9, seed + 33);
+  return `hsl(${86 + g * 22 + n * 4},${40 + g * 14}%,${38 + g * 10 + n * 4}%)`;
+}
+function renderTerrainTo(cv2, terr, seed, cs) {
+  const g = cv2.getContext('2d');
+  const wd = distField(i => terr[i] !== WATER), md = distField(i => terr[i] !== MOUNT), ld = distField(i => terr[i] === WATER);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    g.fillStyle = terrainColor(terr[y * W + x], x, y, seed, wd, md, ld);
+    g.fillRect(x * cs, y * cs, cs, cs);
+  }
+  if (cs < 4) return;
+  // 장식
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x, t = terr[i], h = hash2(x, y, seed + 71), px = x * cs, py = y * cs;
+    if (t === LAND && ld[i] > 1) {
+      if (h < 0.18) { g.fillStyle = 'rgba(0,40,0,.18)'; g.fillRect(px + cs * .3, py + cs * .2, cs * .12, cs * .45); g.fillRect(px + cs * .55, py + cs * .35, cs * .12, cs * .4); }
+      else if (h > 0.985) { g.fillStyle = ['#fff6a8', '#ffd1e6', '#ffffff'][(h * 1000 | 0) % 3]; g.beginPath(); g.arc(px + cs / 2, py + cs / 2, cs * .16, 0, 7); g.fill(); }
+    } else if (t === WATER && wd[i] > 1 && h < 0.05) {
+      g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = cs * .12; g.beginPath();
+      g.arc(px + cs * .3, py + cs * .6, cs * .3, Math.PI * 1.1, Math.PI * 1.9); g.arc(px + cs * .9, py + cs * .6, cs * .3, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
+    }
+  }
+  // 산봉우리
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x;
+    if (terr[i] !== MOUNT || md[i] < 2 || hash2(x, y, seed + 91) > 0.16) continue;
+    const s = cs * (1.6 + md[i] * 0.25), cx = x * cs + cs / 2, by = y * cs + cs;
+    g.fillStyle = 'rgba(60,45,35,.55)'; g.beginPath(); g.moveTo(cx - s * .55, by); g.lineTo(cx, by - s); g.lineTo(cx + s * .55, by); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.85)'; g.beginPath(); g.moveTo(cx - s * .17, by - s * .7); g.lineTo(cx, by - s); g.lineTo(cx + s * .17, by - s * .7); g.fill();
+  }
+}
+function renderTerrain() {
+  terrainCv.width = ownerCv.width = myMaskCv.width = W * CS; terrainCv.height = ownerCv.height = myMaskCv.height = H * CS;
+  renderTerrainTo(terrainCv, terrain, G.cfg.seed, CS);
+}
+function renderOwner() {
+  const g = ownerCv.getContext('2d');
+  g.clearRect(0, 0, ownerCv.width, ownerCv.height);
+  for (let id = 1; id <= 2; id++) {
+    const col = G.players[id].ch.color;
+    g.fillStyle = hexA(col, 0.55);
+    for (let i = 0; i < W * H; i++) if (owner[i] === id) g.fillRect((i % W) * CS, ((i / W) | 0) * CS, CS, CS);
+    if (id === 1) {
+      const mg = myMaskCv.getContext('2d');
+      mg.clearRect(0, 0, myMaskCv.width, myMaskCv.height); mg.fillStyle = '#fff';
+      for (let i = 0; i < W * H; i++) if (owner[i] === 1) mg.fillRect((i % W) * CS, ((i / W) | 0) * CS, CS, CS);
+    }
+    g.fillStyle = shade(col, -0.35);
+    const b = 2.5;
+    for (let i = 0; i < W * H; i++) {
+      if (owner[i] !== id) continue;
+      const x = i % W, y = (i / W) | 0, px = x * CS, py = y * CS;
+      if (x === 0 || owner[i - 1] !== id) g.fillRect(px, py, b, CS);
+      if (x === W - 1 || owner[i + 1] !== id) g.fillRect(px + CS - b, py, b, CS);
+      if (y === 0 || owner[i - W] !== id) g.fillRect(px, py, CS, b);
+      if (y === H - 1 || owner[i + W] !== id) g.fillRect(px, py + CS - b, CS, b);
+    }
+  }
+}
+
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const dialCv = document.getElementById('dial'), dctx = dialCv.getContext('2d');
+let K = 10; // 화면 픽셀(디바이스) / 칸
+
+function addFx(type, pt, color) { G.fx.push({ type, x: pt.x, y: pt.y, color, t0: performance.now() }); }
+
+function draw(now) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(terrainCv, 0, 0, cv.width, cv.height);
+  ctx.drawImage(ownerCv, 0, 0, cv.width, cv.height);
+  const P = v => v * K;
+
+  // 땅 차지 반짝임
+  if (G.flash) {
+    const k = (now - G.flash.t0) / 900;
+    if (k >= 1) G.flash = null;
+    else {
+      ctx.fillStyle = hexA(G.flash.color, 0.6 * (1 - k));
+      ctx.beginPath(); G.flash.pts.forEach((p, j) => j ? ctx.lineTo(P(p.x), P(p.y)) : ctx.moveTo(P(p.x), P(p.y))); ctx.closePath(); ctx.fill();
+    }
+  }
+  const cur = G.players[G.current];
+  // 출발 위치를 고를 수 있을 때: 내 땅을 깜빡이며 강조
+  if (canRelocate()) {
+    ctx.globalAlpha = 0.1 + 0.1 * Math.sin(now / 260);
+    ctx.drawImage(myMaskCv, 0, 0, cv.width, cv.height);
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = P(0.25); ctx.setLineDash([P(0.5), P(0.4)]);
+    ctx.beginPath(); ctx.arc(P(cur.pos.x), P(cur.pos.y), P(2.4 + 0.3 * Math.sin(now / 200)), 0, 7); ctx.stroke(); ctx.setLineDash([]);
+  }
+  // 사정거리 원 + 방향 화살표
+  if (!G.over && ['aim', 'power', 'aiAim', 'aiPower'].includes(G.phase)) {
+    ctx.setLineDash([P(0.6), P(0.6)]); ctx.lineWidth = Math.max(1, P(0.15));
+    ctx.strokeStyle = 'rgba(255,255,255,.35)';
+    ctx.beginPath(); ctx.arc(P(cur.pos.x), P(cur.pos.y), P(reachOf(cur)), 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  // 경로
+  for (let id = 1; id <= 2; id++) {
+    const p = G.players[id];
+    const moving = G.anim && G.anim.p === p;
+    const pos = moving ? animPos(now) : p.pos;
+    if (!p.path.length && !moving) continue;
+    const pts = [p.start, ...p.path, pos];
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = P(0.75);
+    ctx.beginPath(); pts.forEach((q, j) => j ? ctx.lineTo(P(q.x), P(q.y)) : ctx.moveTo(P(q.x), P(q.y))); ctx.stroke();
+    ctx.strokeStyle = p.ch.color; ctx.lineWidth = P(0.4); ctx.setLineDash([P(1), P(0.6)]);
+    ctx.stroke(); ctx.setLineDash([]);
+    for (const q of [p.start, ...p.path]) {
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(P(q.x), P(q.y), P(0.6), 0, 7); ctx.fill();
+      ctx.fillStyle = p.ch.color; ctx.beginPath(); ctx.arc(P(q.x), P(q.y), P(0.38), 0, 7); ctx.fill();
+    }
+  }
+  if (!G.over && ['aim', 'power', 'aiAim', 'aiPower'].includes(G.phase)) {
+    const a = cur.angle, L = 7, sx = P(cur.pos.x), sy = P(cur.pos.y);
+    const ex = sx + Math.cos(a) * P(L), ey = sy + Math.sin(a) * P(L);
+    ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = P(0.9);
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = P(0.45);
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.moveTo(ex + Math.cos(a) * P(1.6), ey + Math.sin(a) * P(1.6));
+    ctx.lineTo(ex + Math.cos(a + 2.2) * P(1.2), ey + Math.sin(a + 2.2) * P(1.2));
+    ctx.lineTo(ex + Math.cos(a - 2.2) * P(1.2), ey + Math.sin(a - 2.2) * P(1.2)); ctx.fill();
+  }
+  // 효과
+  G.fx = G.fx.filter(f => {
+    const k = (now - f.t0) / 700; if (k >= 1) return false;
+    ctx.strokeStyle = f.color; ctx.globalAlpha = 1 - k; ctx.lineWidth = P(0.35);
+    const rings = f.type === 'splash' ? 3 : 1;
+    for (let r = 0; r < rings; r++) { ctx.beginPath(); ctx.arc(P(f.x), P(f.y), P(0.8 + (k * 4 + r * 0.9)), 0, 7); ctx.stroke(); }
+    ctx.globalAlpha = 1; return true;
+  });
+  // 돌(캐릭터)
+  const order = G.current === 1 ? [2, 1] : [1, 2];
+  for (const id of order) {
+    const p = G.players[id];
+    const moving = G.anim && G.anim.p === p;
+    const pos = moving ? animPos(now) : p.pos;
+    let lift = 0;
+    if (moving) { const k = clamp((now - G.anim.t0) / G.anim.dur, 0, 1); lift = Math.sin(k * Math.PI) * 1.2; }
+    else if (id === G.current && !G.over) lift = (Math.sin(now / 220) + 1) * 0.15;
+    const x = P(pos.x), y = P(pos.y), r = P(1.7);
+    ctx.fillStyle = 'rgba(0,0,0,.35)';
+    ctx.beginPath(); ctx.ellipse(x, y + r * 0.55, r * 0.95, r * 0.45, 0, 0, 7); ctx.fill();
+    const yy = y - P(lift);
+    ctx.fillStyle = p.ch.color; ctx.strokeStyle = '#fff'; ctx.lineWidth = P(0.3);
+    ctx.beginPath(); ctx.arc(x, yy, r, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.font = `${Math.round(r * 1.35)}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(p.ch.emoji, x, yy + r * 0.06);
+  }
+}
+function animPos(now) {
+  const a = G.anim, k = clamp((now - a.t0) / a.dur, 0, 1), e = 1 - Math.pow(1 - k, 3);
+  return { x: a.from.x + (a.to.x - a.from.x) * e, y: a.from.y + (a.to.y - a.from.y) * e };
+}
+
+function drawDial() {
+  const s = dialCv.width, c = s / 2, R = s / 2 - 4 * DPR;
+  dctx.clearRect(0, 0, s, s);
+  const p = G.players[G.current];
+  const active = G.current === 1 && G.phase === 'aim';
+  const grd = dctx.createRadialGradient(c, c * 0.8, R * 0.1, c, c, R);
+  grd.addColorStop(0, '#36553f'); grd.addColorStop(1, '#1b2e21');
+  dctx.fillStyle = grd; dctx.beginPath(); dctx.arc(c, c, R, 0, 7); dctx.fill();
+  dctx.lineWidth = 3 * DPR; dctx.strokeStyle = active ? '#ffcc33' : '#ffffff40'; dctx.stroke();
+  for (let k = 0; k < 24; k++) {
+    const a = k / 24 * Math.PI * 2, big = k % 6 === 0;
+    dctx.strokeStyle = big ? '#ffffffaa' : '#ffffff40'; dctx.lineWidth = (big ? 2.5 : 1.2) * DPR;
+    dctx.beginPath(); dctx.moveTo(c + Math.cos(a) * R * (big ? 0.8 : 0.87), c + Math.sin(a) * R * (big ? 0.8 : 0.87));
+    dctx.lineTo(c + Math.cos(a) * R * 0.95, c + Math.sin(a) * R * 0.95); dctx.stroke();
+  }
+  const a = p.angle, tip = R * 0.78;
+  dctx.strokeStyle = p.ch.color; dctx.lineWidth = 7 * DPR; dctx.lineCap = 'round';
+  dctx.beginPath(); dctx.moveTo(c, c); dctx.lineTo(c + Math.cos(a) * tip * 0.8, c + Math.sin(a) * tip * 0.8); dctx.stroke();
+  dctx.fillStyle = p.ch.color;
+  dctx.beginPath(); dctx.moveTo(c + Math.cos(a) * tip, c + Math.sin(a) * tip);
+  dctx.lineTo(c + Math.cos(a + 2.6) * R * 0.22 + Math.cos(a) * tip * 0.75, c + Math.sin(a + 2.6) * R * 0.22 + Math.sin(a) * tip * 0.75);
+  dctx.lineTo(c + Math.cos(a - 2.6) * R * 0.22 + Math.cos(a) * tip * 0.75, c + Math.sin(a - 2.6) * R * 0.22 + Math.sin(a) * tip * 0.75);
+  dctx.fill();
+  dctx.fillStyle = '#fff'; dctx.beginPath(); dctx.arc(c, c, R * 0.2, 0, 7); dctx.fill();
+  dctx.font = `${Math.round(R * 0.26)}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;
+  dctx.textAlign = 'center'; dctx.textBaseline = 'middle'; dctx.fillText(p.ch.emoji, c, c + 1);
+  const deg = Math.round(((-a * 180 / Math.PI) % 360 + 360) % 360); // 수학 좌표(위쪽이 +)
+  dctx.fillStyle = '#ffffffcc'; dctx.font = `bold ${Math.round(R * 0.15)}px sans-serif`;
+  dctx.fillText(deg + '°', c, c + R * 0.42);
+}
+
+/* =====================================================================
+   메인 루프
+   ===================================================================== */
+let lastPowerShown = -1;
+function loop(now) {
+  requestAnimationFrame(loop);
+  if (!G || document.getElementById('game').classList.contains('hidden')) return;
+  const p = G.players[G.current];
+  if (G.phase === 'power') G.power = tri(now - G.powerT0, p.ch.period);
+  else if (G.phase === 'aiAim') {
+    const k = clamp((now - G.ai.t0) / G.ai.dur, 0, 1), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    p.angle = G.ai.from + (G.ai.to - G.ai.from) * e;
+    // 막대가 올라가는 구간에서 정확히 목표 힘에 멈추는 시간 (약한 힘이면 한 바퀴 더 돌고 멈춤)
+    if (k >= 1) { G.phase = 'aiPower'; G.ai.t0 = now; SFX.chargeStart(true); G.ai.T = G.ai.power * p.ch.period / 2 + (G.ai.power < 0.5 ? p.ch.period : 0); }
+  } else if (G.phase === 'aiPower') {
+    const t = now - G.ai.t0;
+    G.power = tri(t, p.ch.period);
+    if (t >= G.ai.T) { G.power = G.ai.power; launch(p, p.angle, G.ai.power); }
+  } else if (G.phase === 'moving') {
+    const a = G.anim;
+    if (now - a.t0 >= a.dur) {
+      a.p.pos = { ...a.to };
+      G.anim = null; G.phase = 'wait';
+      resolveMove(a.p, a.blocked);
+      updateHud(); setPhaseUI();
+      const g = G;
+      setTimeout(() => { if (G === g && !G.over) nextTurn(); }, 750);
+    }
+  }
+  if (G.phase === 'power' || G.phase === 'aiPower') SFX.chargeSet(G.power);
+  const showKey = G.power + ':' + G.current + ':' + G.players[G.current].path.length;
+  if (showKey !== lastPowerShown) {
+    lastPowerShown = showKey;
+    fillEl.style.width = (G.power * 100).toFixed(1) + '%';
+    const cp = G.players[G.current];
+    barLbl.textContent = '힘 ' + Math.round(G.power * 100) + '% · ' + Math.round(G.power * reachOf(cp)) + '칸';
+  }
+  draw(now);
+  drawDial();
+}
+
+/* =====================================================================
+   UI
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+
+/* ---- 효과음: 파일 없이 Web Audio로 직접 합성 ---- */
+const SFX = (() => {
+  let ac = null, master = null, noiseBuf = null, charge = null, muted = false;
+  try { muted = localStorage.getItem('ddang-muted') === '1'; } catch (e) {}
+  const VOL = 0.55;
+  function ensure() {
+    if (!ac) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ac = new AC();
+      master = ac.createGain(); master.gain.value = muted ? 0 : VOL; master.connect(ac.destination);
+      noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+      const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
+  }
+  function env(g, t0, dur, vol, attack) {
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  }
+  function tone(f, t0, dur, { type = 'sine', vol = 0.3, to = 0, attack = 0.006 } = {}) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t0);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+    env(g, t0, dur, vol, attack);
+    o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  function noise(t0, dur, { vol = 0.3, type = 'lowpass', f = 1000, to = 0, q = 1, attack = 0.005 } = {}) {
+    const src = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain();
+    src.buffer = noiseBuf; src.loop = true;
+    fl.type = type; fl.Q.value = q; fl.frequency.setValueAtTime(f, t0);
+    if (to) fl.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+    env(g, t0, dur, vol, attack);
+    src.connect(fl); fl.connect(g); g.connect(master); src.start(t0); src.stop(t0 + dur + 0.05);
+  }
+  const notes = (list, t, gap, opt) => list.forEach((f, k) => tone(f, t + k * gap, opt.dur || 0.25, opt));
+  const SOUNDS = {
+    click:  t => tone(700, t, 0.06, { type: 'square', vol: 0.06 }),
+    tick:   t => tone(1500, t, 0.025, { type: 'square', vol: 0.025 }),
+    pop:    t => tone(420, t, 0.12, { to: 950, vol: 0.2 }),
+    launch: (t, pw = 0.5) => { noise(t, 0.2 + pw * 0.25, { type: 'bandpass', f: 350, to: 1800 + pw * 1500, q: 1.4, vol: 0.28 });
+                               tone(220, t, 0.14, { type: 'triangle', to: 420 + pw * 300, vol: 0.12 }); },
+    land:   t => { tone(150, t, 0.2, { to: 55, vol: 0.4 }); noise(t, 0.08, { f: 700, vol: 0.18 }); },
+    bump:   t => { tone(95, t, 0.18, { type: 'square', to: 45, vol: 0.14 }); noise(t, 0.12, { f: 320, vol: 0.4 }); },
+    splash: t => { noise(t, 0.55, { f: 3500, to: 250, vol: 0.4, attack: 0.01 });
+                   for (let k = 0; k < 5; k++) tone(350 + Math.random() * 450, t + 0.12 + k * 0.07, 0.07, { to: 1100, vol: 0.07 }); },
+    death:  t => { tone(520, t, 0.55, { type: 'sawtooth', to: 70, vol: 0.12 }); tone(260, t + 0.05, 0.5, { type: 'square', to: 50, vol: 0.06 }); },
+    fail:   t => { tone(440, t, 0.18, { type: 'triangle', vol: 0.2 }); tone(311, t + 0.2, 0.35, { type: 'triangle', vol: 0.2 }); },
+    claim:  t => notes([523, 659, 784, 1047], t, 0.075, { type: 'triangle', vol: 0.2, dur: 0.3 }),
+    steal:  t => { notes([523, 659, 784, 1047, 1319], t, 0.07, { type: 'triangle', vol: 0.2, dur: 0.3 });
+                   notes([1047, 1319, 1568], t + 0.38, 0.06, { type: 'square', vol: 0.06, dur: 0.25 }); },
+    kill:   t => { tone(180, t, 0.15, { type: 'square', to: 90, vol: 0.12 }); tone(1200, t + 0.05, 0.2, { to: 300, vol: 0.08 }); },
+    empty:  t => tone(330, t, 0.2, { type: 'triangle', vol: 0.12 }),
+    aiClaim:t => notes([392, 494], t, 0.09, { type: 'triangle', vol: 0.12, dur: 0.22 }),
+    lost:   t => notes([494, 415, 349, 262], t, 0.13, { type: 'sawtooth', vol: 0.07, dur: 0.3 }),
+    myTurn: t => { tone(880, t, 0.14, { vol: 0.09 }); tone(1320, t + 0.08, 0.22, { vol: 0.07 }); },
+    win:    t => { notes([523, 659, 784, 1047], t, 0.12, { type: 'triangle', vol: 0.22, dur: 0.3 });
+                   notes([784, 1047], t + 0.6, 0.15, { type: 'triangle', vol: 0.22, dur: 0.6 });
+                   notes([1568, 2093], t + 0.6, 0.15, { type: 'square', vol: 0.04, dur: 0.5 }); },
+    lose:   t => notes([392, 370, 349, 294], t, 0.28, { type: 'sawtooth', vol: 0.07, dur: 0.45 }),
+  };
+  return {
+    unlock: ensure,
+    get muted() { return muted; },
+    setMuted(m) {
+      muted = m;
+      try { localStorage.setItem('ddang-muted', m ? '1' : '0'); } catch (e) {}
+      if (master) master.gain.setTargetAtTime(m ? 0 : VOL, ac.currentTime, 0.02);
+    },
+    play(name, delay = 0, arg) {
+      if (muted || !ensure() || !SOUNDS[name]) return;
+      SOUNDS[name](ac.currentTime + 0.01 + delay, arg);
+    },
+    // 힘 조절 중: 막대 높이에 따라 음이 오르내리는 소리
+    chargeStart(quiet) {
+      this.chargeStop();
+      if (muted || !ensure()) return;
+      const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+      o.type = 'triangle'; o2.type = 'sine'; o.frequency.value = 180; o2.frequency.value = 360;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(quiet ? 0.035 : 0.07, t + 0.05);
+      o.connect(g); o2.connect(g); g.connect(master); o.start(t); o2.start(t);
+      charge = { o, o2, g };
+    },
+    chargeSet(pw) {
+      if (!charge) return;
+      const f = 180 + pw * 560, t = ac.currentTime;
+      charge.o.frequency.setTargetAtTime(f, t, 0.012); charge.o2.frequency.setTargetAtTime(f * 2.01, t, 0.012);
+    },
+    chargeStop() {
+      if (!charge) return;
+      const t = ac.currentTime;
+      charge.g.gain.setTargetAtTime(0.0001, t, 0.02); charge.o.stop(t + 0.15); charge.o2.stop(t + 0.15);
+      charge = null;
+    },
+  };
+})();
+function updateMuteUI() {
+  $('muteBtn').textContent = SFX.muted ? '🔇' : '🔊';
+  $('muteBtn2').textContent = SFX.muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐';
+}
+function toggleMute() { SFX.setMuted(!SFX.muted); updateMuteUI(); if (!SFX.muted) SFX.play('click'); }
+$('muteBtn').addEventListener('click', toggleMute);
+$('muteBtn2').addEventListener('click', e => { e.stopPropagation(); toggleMute(); });
+// 브라우저는 사용자가 처음 누를 때까지 소리를 막으므로 첫 입력에서 오디오를 켬
+window.addEventListener('pointerdown', () => SFX.unlock(), true);
+window.addEventListener('keydown', () => SFX.unlock(), true);
+$('menu').addEventListener('click', e => { if (e.target.closest('button')) SFX.play('click'); });
+$('result').addEventListener('click', e => { if (e.target.closest('button')) SFX.play('click'); });
+const fillEl = $('fill'), barLbl = $('barLbl'), actBtn = $('actBtn');
+let DPR = 1;
+let toastTimer = 0;
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1700 + 1100 * (msg.split('\n').length - 1));
+}
+function setupHud() {
+  for (let id = 1; id <= 2; id++) {
+    const p = G.players[id], el = $('pc' + id);
+    el.querySelector('.em').textContent = p.ch.emoji;
+    el.querySelector('.nm').textContent = (id === 1 ? '나 · ' : '컴퓨터 · ') + p.ch.name + (id === 2 ? ` (${LEVELS[G.level].name})` : '');
+    el.querySelector('.pct').style.color = shade(p.ch.color, 0.35);
+  }
+}
+function updateHud() {
+  for (let id = 1; id <= 2; id++) {
+    const p = G.players[id], el = $('pc' + id);
+    p.owned = countOwned(id);
+    el.querySelector('.pct').textContent = (p.owned / totalLand * 100).toFixed(1) + '%';
+    el.querySelectorAll('.pips span').forEach((s, k) => s.classList.toggle('on', k < p.path.length));
+    el.querySelector('.reach').textContent = Math.round(reachOf(p)) + '칸';
+    el.classList.toggle('active', G.current === id && !G.over);
+  }
+  $('turnText').textContent = G.over ? '게임 끝!' : G.current === 1 ? '🙋 나의 차례' : '🤖 컴퓨터 차례';
+  $('movesText').textContent = `남은 기회 나 ${G.players[1].movesLeft} · 컴 ${G.players[2].movesLeft}`;
+}
+function setPhaseUI() {
+  const me = G.current === 1;
+  actBtn.classList.toggle('stop', G.phase === 'power');
+  if (G.phase === 'aim' && me) {
+    actBtn.disabled = false; actBtn.textContent = '💪 힘 조절 시작';
+    const p = G.players[1];
+    $('hint').textContent = p.path.length === 0
+      ? '📍 내 땅 어디든 눌러(또는 돌을 끌어) 출발 위치 선택 · 방향을 정하세요'
+      : `${p.path.length + 1}번째 이동 · 지쳐서 최대 ${Math.round(reachOf(p))}칸 · ${3 - p.path.length}번 안에 내 땅으로!`;
+  } else if (G.phase === 'power') {
+    actBtn.disabled = false; actBtn.textContent = '✋ 멈춰!';
+    $('hint').textContent = '원하는 힘에서 멈추세요 (막대나 지도를 눌러도 돼요)';
+  } else {
+    actBtn.disabled = true;
+    actBtn.textContent = G.over ? '게임 끝' : me ? '이동 중…' : '🤖 컴퓨터 차례…';
+    $('hint').textContent = G.phase === 'aiThink' ? '컴퓨터가 생각 중…' : '';
+  }
+}
+
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2.5);
+  const b = $('board'), cs = getComputedStyle(b);
+  const bw = b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const bh = b.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  let w = Math.min(bw, bh * W / H); w = Math.max(100, w);
+  const h = w * H / W;
+  cv.style.width = w + 'px'; cv.style.height = h + 'px';
+  cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
+  K = cv.width / W;
+  const ds = dialCv.clientWidth || 128;
+  dialCv.width = dialCv.height = Math.round(ds * DPR);
+  const bar = $('bar'); fillEl.style.setProperty('--bw', bar.clientWidth + 'px');
+}
+window.addEventListener('resize', () => { if (G) resize(); });
+
+/* ---- 입력: 방향 ---- */
+const canAim = () => G && !G.over && G.current === 1 && G.phase === 'aim';
+let lastTickStep = null;
+function setAngle(a) {
+  G.players[1].angle = a;
+  const step = Math.floor(a / (Math.PI / 12));   // 15°마다 딸깍
+  if (lastTickStep !== null && step !== lastTickStep) SFX.play('tick');
+  lastTickStep = step;
+}
+
+let dialDrag = false;
+function dialAngle(e) {
+  const r = dialCv.getBoundingClientRect();
+  const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+  if (dx * dx + dy * dy > 16) setAngle(Math.atan2(dy, dx));
+}
+dialCv.addEventListener('pointerdown', e => { if (!canAim()) return; dialDrag = true; dialCv.setPointerCapture(e.pointerId); dialAngle(e); });
+dialCv.addEventListener('pointermove', e => { if (dialDrag && canAim()) dialAngle(e); });
+dialCv.addEventListener('pointerup', () => { dialDrag = false; });
+dialCv.addEventListener('pointercancel', () => { dialDrag = false; });
+
+function evCell(e) {
+  const r = cv.getBoundingClientRect();
+  return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H };
+}
+let mapPtr = null;
+const canRelocate = () => canAim() && G.players[1].path.length === 0;
+const ownAt = q => q.x >= 0 && q.y >= 0 && q.x < W && q.y < H && owner[idxOf(q.x, q.y)] === 1;
+function placeStone(q) { const p = G.players[1]; p.pos = { x: q.x, y: q.y }; p.start = { x: q.x, y: q.y }; }
+cv.addEventListener('pointerdown', e => {
+  if (G && G.phase === 'power') { stopPower(); return; }
+  if (!canAim()) return;
+  cv.setPointerCapture(e.pointerId);
+  const q = evCell(e), p = G.players[1];
+  // 첫 튕기기 전에 돌을 누르면 → 끌어서 출발 위치 옮기기
+  mapPtr = { x0: e.clientX, y0: e.clientY, moved: false, drag: canRelocate() && Math.hypot(q.x - p.pos.x, q.y - p.pos.y) < 2.4 };
+});
+cv.addEventListener('pointermove', e => {
+  if (!G) return;
+  const q = evCell(e), p = G.players[1];
+  if (!mapPtr) {  // 마우스 커서 모양
+    cv.style.cursor = canRelocate() && Math.hypot(q.x - p.pos.x, q.y - p.pos.y) < 2.4 ? 'grab' : canRelocate() && ownAt(q) ? 'pointer' : 'crosshair';
+    return;
+  }
+  if (!canAim()) return;
+  if (Math.hypot(e.clientX - mapPtr.x0, e.clientY - mapPtr.y0) > 6) mapPtr.moved = true;
+  if (mapPtr.drag) { if (ownAt(q)) placeStone(q); cv.style.cursor = 'grabbing'; }
+  else if (mapPtr.moved) setAngle(Math.atan2(q.y - p.pos.y, q.x - p.pos.x));
+});
+cv.addEventListener('pointerup', e => {
+  if (!mapPtr || !canAim()) { mapPtr = null; return; }
+  const q = evCell(e), p = G.players[1];
+  if (mapPtr.drag) { if (mapPtr.moved) { addFx('ring', p.pos, '#ffffff'); SFX.play('pop'); } }
+  else if (!mapPtr.moved) {
+    if (canRelocate() && ownAt(q)) { placeStone(q); addFx('ring', q, '#ffffff'); SFX.play('pop'); }   // 내 땅을 톡 → 출발 위치
+    else if (Math.hypot(q.x - p.pos.x, q.y - p.pos.y) > 1) setAngle(Math.atan2(q.y - p.pos.y, q.x - p.pos.x));
+  }
+  mapPtr = null;
+});
+cv.addEventListener('pointercancel', () => { mapPtr = null; });
+
+/* ---- 입력: 힘 ---- */
+function startPower() { if (!canAim()) return; G.phase = 'power'; G.powerT0 = performance.now(); SFX.chargeStart(); setPhaseUI(); }
+function stopPower() {
+  if (!G || G.phase !== 'power' || G.current !== 1) return;
+  const pw = tri(performance.now() - G.powerT0, G.players[1].ch.period);
+  G.power = pw;
+  launch(G.players[1], G.players[1].angle, pw);
+}
+actBtn.addEventListener('click', () => { if (!G) return; if (G.phase === 'aim') startPower(); else if (G.phase === 'power') stopPower(); });
+$('bar').addEventListener('pointerdown', () => { if (G && G.phase === 'power') stopPower(); else if (canAim()) startPower(); });
+
+// 게임 버튼이 포커스를 가져가 스페이스바가 두 번 눌리는 것을 방지
+for (const id of ['actBtn', 'menuBtn', 'muteBtn']) $(id).addEventListener('mousedown', e => e.preventDefault());
+window.addEventListener('keydown', e => {
+  if (!G || $('game').classList.contains('hidden') || e.target.tagName === 'BUTTON') return;
+  if (e.code === 'KeyM') { toggleMute(); return; }
+  if (e.code === 'Space' || e.code === 'Enter') {
+    e.preventDefault();
+    if (G.phase === 'aim') startPower(); else if (G.phase === 'power') stopPower();
+  } else if (canAim() && (e.code === 'ArrowLeft' || e.code === 'ArrowRight')) {
+    e.preventDefault();
+    const step = (e.shiftKey ? 10 : 2) * Math.PI / 180;
+    setAngle(G.players[1].angle + (e.code === 'ArrowLeft' ? -step : step));
+  }
+});
+
+/* ---- 결과 ---- */
+function showResult() {
+  const a = G.players[1], b = G.players[2];
+  const pa = a.owned / totalLand * 100, pb = b.owned / totalLand * 100;
+  $('resTitle').textContent = a.owned > b.owned ? '🎉 승리!' : a.owned < b.owned ? '😢 패배…' : '🤝 무승부';
+  SFX.play(a.owned >= b.owned ? 'win' : 'lose');
+  $('resSub').textContent = `${LEVELS[G.level].name} · ${MAPS[G.cfg.map].name}`;
+  $('resEm1').textContent = a.ch.emoji; $('resEm2').textContent = b.ch.emoji;
+  $('resP1').textContent = pa.toFixed(1) + '%'; $('resP2').textContent = pb.toFixed(1) + '%';
+  $('result').classList.remove('hidden');
+}
+$('againBtn').addEventListener('click', () => { $('result').classList.add('hidden'); newGame({ ...G.cfg }); });
+$('toMenuBtn').addEventListener('click', () => { $('result').classList.add('hidden'); showMenu(); });
+$('menuBtn').addEventListener('click', () => { if (confirm('게임을 그만두고 메뉴로 갈까요?')) showMenu(); });
+
+/* =====================================================================
+   메뉴
+   ===================================================================== */
+const sel = { level: 'normal', map: 'plain', char: 'unicorn', seeds: { plain: 0, sea: 0, mount: 0 } };
+function newSeed() { return (rnd() * 1e9) | 0; }
+for (const k in sel.seeds) sel.seeds[k] = newSeed();
+
+function buildMenu() {
+  setDims(isPortrait());
+  const lv = $('levelOpts'); lv.innerHTML = '';
+  for (const [k, L] of Object.entries(LEVELS)) {
+    const b = document.createElement('button');
+    b.className = 'opt' + (sel.level === k ? ' sel' : '');
+    b.innerHTML = `<b>${L.name}</b><small>${L.desc}</small>`;
+    b.onclick = () => { sel.level = k; buildMenu(); };
+    lv.appendChild(b);
+  }
+  const mp = $('mapOpts'); mp.innerHTML = '';
+  for (const [k, M] of Object.entries(MAPS)) {
+    const b = document.createElement('button');
+    b.className = 'opt mapopt' + (sel.map === k ? ' sel' : '');
+    const c = document.createElement('canvas'); c.width = W * 3; c.height = H * 3;
+    renderTerrainTo(c, generateMap(k, sel.seeds[k]), sel.seeds[k], 3);
+    const g = c.getContext('2d');
+    for (let id = 1; id <= 2; id++) {
+      g.fillStyle = id === 1 ? CHARS.find(x => x.id === sel.char).color : '#ffffff';
+      g.globalAlpha = 0.7; g.beginPath(); g.arc(BASES[id].x * 3, BASES[id].y * 3, HOME_R * 3, 0, 7); g.fill(); g.globalAlpha = 1;
+    }
+    b.appendChild(c);
+    b.insertAdjacentHTML('beforeend', `<b>${M.name}</b><small>${M.desc}</small>`);
+    b.onclick = () => { sel.map = k; buildMenu(); };
+    mp.appendChild(b);
+  }
+  const ch = $('charOpts'); ch.innerHTML = '';
+  for (const C of CHARS) {
+    const b = document.createElement('button');
+    b.className = 'opt charopt' + (sel.char === C.id ? ' sel' : '');
+    const speed = C.period < 1400 ? '빠름 😰' : C.period < 1900 ? '보통' : '느림 😌';
+    const statRow = (k, v, col) => `<div class="stat"><span class="k">${k}</span><span class="bar10"><i style="width:${v * 10}%;background:${col}"></i></span></div>`;
+    b.innerHTML = `<div class="em">${C.emoji}</div><div class="nmrow"><span class="dot" style="background:${C.color}"></span>${C.name}</div>` +
+      statRow('거리', C.range, '#ff9f43') + statRow('지구력', C.stamina, '#4cd964') +
+      `<div class="stat"><span class="k">막대</span>${speed}</div>` +
+      `<div class="legs">1→2→3번: <b>${[0, 1, 2].map(k => Math.round(reachK(C, k))).join(' → ')}</b>칸</div>` +
+      `<div class="cdesc">${C.desc}</div>`;
+    b.onclick = () => { sel.char = C.id; buildMenu(); };
+    ch.appendChild(b);
+  }
+}
+$('rerollBtn').addEventListener('click', () => { sel.seeds[sel.map] = newSeed(); buildMenu(); });
+$('startBtn').addEventListener('click', () => {
+  $('menu').classList.add('hidden'); $('game').classList.remove('hidden');
+  newGame({ level: sel.level, map: sel.map, char: sel.char, seed: sel.seeds[sel.map], portrait: isPortrait() });
+});
+function showMenu() {
+  SFX.chargeStop();
+  if (G) { G.over = true; }
+  G = null;
+  $('game').classList.add('hidden'); $('menu').classList.remove('hidden');
+  buildMenu();
+}
+
+let lastPortrait = isPortrait();
+window.addEventListener('resize', () => {  // 메뉴에서 화면을 돌리면 미리보기도 다시 그림
+  const pt = isPortrait();
+  if (pt !== lastPortrait) { lastPortrait = pt; if (!G) buildMenu(); }
+});
+updateMuteUI();
+buildMenu();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
