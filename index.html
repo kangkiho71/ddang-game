@@ -51,6 +51,8 @@ button{font:inherit;color:inherit}
 .stat .bar10 i{display:block;height:100%;border-radius:4px}
 .charopt .legs{font-size:11.5px;color:#dfe9dc;margin-top:6px;text-align:left}
 .charopt .legs b{display:inline;font-size:13px;margin:0}
+.charopt .skill{font-size:11.5px;line-height:1.4;color:#dfe9dc;margin-top:6px;padding:6px 8px;border-radius:8px;background:#ffffff10;text-align:left}
+.charopt .skill b{display:inline;font-size:12.5px;color:#ffe08a;margin:0}
 .charopt .cdesc{font-size:11.5px;color:var(--muted);margin-top:4px;min-height:2.6em;text-align:left}
 #startBtn{display:block;width:100%;max-width:420px;margin:26px auto 0;height:60px;border:none;border-radius:16px;
   background:var(--accent);color:#2a2200;font-size:22px;font-weight:800;cursor:pointer;box-shadow:0 6px 0 #b38a00}
@@ -147,6 +149,7 @@ button{font:inherit;color:inherit}
         <li>물(바다·호수)에 빠지거나 3번 안에 못 돌아와도 실패. 산은 통과할 수 없어요.</li>
         <li>🐾 캐릭터마다 능력치가 달라요. <b>멀리 가는 캐릭터</b>일수록 에너지 막대가 <b>빨라서</b> 조절이 어렵고, 가까이 가는 캐릭터는 막대가 느려서 정확하게 맞추기 쉬워요.</li>
         <li>💧 <b>지구력</b>: 한 번 출발하면 2번째, 3번째 이동은 지쳐서 갈 수 있는 거리가 줄어들어요. 지구력이 높을수록 덜 줄어요. (점선 원 = 이번에 갈 수 있는 최대 거리)</li>
+        <li>✨ <b>개인기</b>: 캐릭터마다 특별한 능력이 있어요. 펭귄은 물에서 버티고, 호랑이는 산을 넘고(대신 금세 지쳐요), 유니콘은 4번까지 갈 수 있어요. 캐릭터 카드에서 확인하세요!</li>
         <li>기회를 다 쓰거나 누군가 땅의 50%를 넘기면 게임 끝!</li>
       </ol>
       PC: ← → 방향키로 방향, 스페이스바로 힘 조절/멈춤, M 키로 소리 켜기/끄기
@@ -161,7 +164,7 @@ button{font:inherit;color:inherit}
   <div class="hud">
     <div class="pcard" id="pc1">
       <div class="em"></div>
-      <div><div class="nm"></div><div class="pct">0%</div><div class="pips"><span></span><span></span><span></span><em class="reach"></em></div></div>
+      <div><div class="nm"></div><div class="pct">0%</div><div class="pips"><span></span><span></span><span></span><span class="p4"></span><em class="reach"></em></div></div>
     </div>
     <div class="center-info">
       <div id="turnText">나의 차례</div>
@@ -170,7 +173,7 @@ button{font:inherit;color:inherit}
     </div>
     <div class="pcard" id="pc2">
       <div class="em"></div>
-      <div><div class="nm"></div><div class="pct">0%</div><div class="pips"><span></span><span></span><span></span><em class="reach"></em></div></div>
+      <div><div class="nm"></div><div class="pct">0%</div><div class="pips"><span></span><span></span><span></span><span class="p4"></span><em class="reach"></em></div></div>
     </div>
   </div>
   <div class="board" id="board">
@@ -240,9 +243,26 @@ for (const c of CHARS) {
   c.period = Math.round(2400 - 170 * (c.range - 1)); // 막대 왕복 시간 (병아리 2230ms ~ 토끼 1040ms)
   c.ret = 0.6 + 0.04 * c.stamina;               // 다음 이동마다 거리 유지 비율 (68%~96%)
 }
+// 캐릭터별 개인기
+const SKILLS = {
+  rabbit:  { icon: '🦘', name: '깡충 한 번 더', desc: '물이나 상대 땅에 떨어지면 같은 방향으로 4칸 더 튀어 올라요' },
+  tiger:   { icon: '⛰️', name: '산 넘기',       desc: '산을 넘어갈 수 있어요. 대신 산을 넘으면 남은 이동 거리가 25%씩 줄어요' },
+  fox:     { icon: '🎭', name: '둔갑술',        desc: '상대 땅에 멈춰도 죽지 않아요 (게임당 2번)' },
+  unicorn: { icon: '🌈', name: '무지개 날개',   desc: '3번이 아니라 4번 안에만 내 땅으로 돌아오면 돼요' },
+  panda:   { icon: '🎋', name: '넉넉한 품',     desc: '땅을 차지할 때 둘레의 빈 땅 1칸을 더 가져요' },
+  bear:    { icon: '🛡️', name: '곰의 영역',     desc: '곰의 땅은 둘러싸여도 빼앗기지 않아요' },
+  penguin: { icon: '🏊', name: '수영',          desc: '물에 멈춰도 빠지지 않아요. 물 위에서 다음 이동을 할 수 있어요' },
+  chick:   { icon: '👀', name: '길잡이 눈',     desc: '힘을 조절할 때 도착할 곳이 미리 보여요' },
+};
+for (const c of CHARS) c.skill = SKILLS[c.id];
+const FOX_TRICKS = 2;            // 여우 둔갑술 횟수
+const TIGER_TIRE = 0.75;         // 호랑이가 산을 넘을 때마다 남은 거리 비율
+const has = (p, id) => !!(p && p.ch && p.ch.id === id);
+const maxMoves = p => has(p, 'unicorn') ? 4 : 3;
+
 // 이번(k번째, 0부터) 이동에서 힘 100%일 때 갈 수 있는 거리
 const reachK = (ch, k) => ch.maxD * Math.pow(ch.ret, k);
-const reachOf = p => reachK(p.ch, p.path.length);
+const reachOf = p => reachK(p.ch, p.path.length) * (p.fatigue || 1);
 
 // AI 난이도: N=검토하는 계획 수, angSd/powSd=조준 오차, riskW=위험 회피 정도
 const LEVELS = {
@@ -340,18 +360,24 @@ let terrain = new Uint8Array(W * H);
 let owner = new Uint8Array(W * H);   // 0=없음, 1=나, 2=컴퓨터
 let totalLand = 1;
 
-// 돌 이동 시뮬레이션: 산에 막히면 그 앞에서 멈춤, 지도 끝에서도 멈춤
-function sim(from, ang, dist) {
+// 돌 이동 시뮬레이션: 산에 막히면 그 앞에서 멈춤, 지도 끝에서도 멈춤.
+// passMount=true(호랑이)면 산을 넘어감. 단 산 위에는 멈출 수 없어 마지막 산기슭으로 돌아옴.
+function sim(from, ang, dist, passMount = false) {
   const dx = Math.cos(ang), dy = Math.sin(ang), step = 0.2;
-  let x = from.x, y = from.y, tr = 0, blocked = null;
+  let x = from.x, y = from.y, tr = 0, blocked = null, crossed = false, inM = false, fx = x, fy = y;
   while (tr < dist - 1e-6) {
     const s = Math.min(step, dist - tr), nx = x + dx * s, ny = y + dy * s;
     if (nx < 0.3 || ny < 0.3 || nx > W - 0.3 || ny > H - 0.3) { blocked = 'edge'; break; }
-    if (terrain[idxOf(nx, ny)] === MOUNT) { blocked = 'mount'; break; }
+    const m = terrain[idxOf(nx, ny)] === MOUNT;
+    if (m && !passMount) { blocked = 'mount'; break; }
     x = nx; y = ny; tr += s;
+    if (m) inM = true;
+    else { if (inM) crossed = true; inM = false; fx = x; fy = y; }
   }
-  return { x, y, blocked };
+  if (inM) { x = fx; y = fy; blocked = 'mount'; }
+  return { x, y, blocked, crossed };
 }
+const simFor = (p, from, ang, dist) => sim(from, ang, dist, has(p, 'tiger'));
 
 function inPoly(x, y, pts) {
   let inside = false;
@@ -363,13 +389,14 @@ function inPoly(x, y, pts) {
 }
 // 다각형(경로)으로 둘러싼 칸 + 경로가 지나간 칸 중 '내 땅이 아닌 육지'(빈 땅, 상대 땅) 계산.
 // apply=true면 실제로 차지. 빼앗은 상대 땅 칸 수는 claimStolen에 남김.
-let claimStolen = 0;
+let claimStolen = 0, claimList = [];
+let bearId = 0;   // 곰 캐릭터를 가진 플레이어 id (곰 땅은 빼앗을 수 없음)
 const _mark = new Uint8Array(W * H);
 function claim(pts, me, apply) {
   let minX = W, minY = H, maxX = 0, maxY = 0;
   for (const p of pts) { minX = Math.min(minX, p.x); minY = Math.min(minY, p.y); maxX = Math.max(maxX, p.x); maxY = Math.max(maxY, p.y); }
   const list = [];
-  const add = i => { if (!_mark[i] && terrain[i] === LAND && owner[i] !== me) { _mark[i] = 1; list.push(i); } };
+  const add = i => { if (!_mark[i] && terrain[i] === LAND && owner[i] !== me && (owner[i] === 0 || owner[i] !== bearId)) { _mark[i] = 1; list.push(i); } };
   for (let y = Math.max(0, Math.floor(minY)); y <= Math.min(H - 1, Math.floor(maxY)); y++)
     for (let x = Math.max(0, Math.floor(minX)); x <= Math.min(W - 1, Math.floor(maxX)); x++)
       if (inPoly(x + 0.5, y + 0.5, pts)) add(y * W + x);
@@ -380,6 +407,7 @@ function claim(pts, me, apply) {
   let stolen = 0;
   for (const i of list) { _mark[i] = 0; if (owner[i] !== 0) stolen++; if (apply) owner[i] = me; }
   claimStolen = stolen;
+  if (apply) claimList = list;
   return list.length;
 }
 function countOwned(me) { let c = 0; for (let i = 0; i < W * H; i++) if (owner[i] === me) c++; return c; }
@@ -414,17 +442,32 @@ function nearestOwn(id, pt) {
 }
 // p가 경로 pts로 땅을 차지함. q = 상대 플레이어.
 function applyCapture(p, q, pts) {
+  const wasOn = q.path.length > 0 && owner[idxOf(q.pos.x, q.pos.y)] === p.id;  // 여우가 이미 내 땅 위에 서 있던 경우
   const gain = claim(pts, p.id, true), stolen = claimStolen;
+  let bonus = 0;
+  if (has(p, 'panda')) {   // 판다: 차지한 땅 둘레의 빈 땅 1칸 더
+    const ring = [];
+    for (const i of claimList) {
+      const x = i % W, y = (i / W) | 0;
+      for (const [ox, oy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {   // 상하좌우로 1칸
+        const nx = x + ox, ny = y + oy;
+        if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+        const j = ny * W + nx;
+        if (terrain[j] === LAND && owner[j] === 0) { owner[j] = p.id; ring.push(j); }
+      }
+    }
+    bonus = ring.length;
+  }
   const freed = stolen ? pruneSmall(q.id) : 0;
   let died = false, moved = false;
   // 경로 중간에 있던 상대 돌의 자리를 차지하면 → 상대 돌은 죽음
-  if (q.path.length && owner[idxOf(q.pos.x, q.pos.y)] === p.id) { died = true; q.pos = { ...q.start }; q.path = []; }
+  if (q.path.length && !wasOn && owner[idxOf(q.pos.x, q.pos.y)] === p.id) { died = true; q.pos = { ...q.start }; q.path = []; q.fatigue = 1; }
   // 상대의 출발점이 더 이상 상대 땅이 아니면 → 남은 상대 땅의 가장 가까운 곳으로 옮김
   if (owner[idxOf(q.start.x, q.start.y)] !== q.id) {
     const c = nearestOwn(q.id, q.start);
-    if (c) { q.start = { ...c }; q.pos = { ...c }; q.path = []; moved = true; }
+    if (c) { q.start = { ...c }; q.pos = { ...c }; q.path = []; q.fatigue = 1; moved = true; }
   }
-  return { gain, stolen, freed, died, moved };
+  return { gain, stolen, freed, died, moved, bonus };
 }
 
 /* =====================================================================
@@ -441,9 +484,18 @@ function aiDecide(p) {
     homes = homes.slice(0, 350);
   }
   const val = pts => claim(pts, me, false) + claimStolen;   // 빼앗은 칸은 2배 가치(나 +1, 상대 -1)
-  const neutral = pt => { const i = idxOf(pt.x, pt.y); return terrain[i] === LAND && owner[i] === 0; };
-  const R = k => reachK(p.ch, k);                                    // k번째 이동의 최대 거리
-  const powSd = L.powSd * (POWER_PERIOD / p.ch.period);   // 막대가 빠른 캐릭터는 AI도 오차가 커짐
+  const swim = has(p, 'penguin'), trick = has(p, 'fox') && p.tricks > 0;
+  // 경로 중간에 멈춰도 되는 곳 (펭귄은 물, 여우는 둔갑술이 남았으면 상대 땅도 OK)
+  const canStop = pt => {
+    const i = idxOf(pt.x, pt.y);
+    if (terrain[i] === WATER) return swim;
+    return terrain[i] === LAND && (owner[i] === 0 || (trick && owner[i] === opp));
+  };
+  const go = (from, a, d) => simFor(p, from, a, d);
+  const R = k => reachK(p.ch, k);                     // k번째 이동의 기본 최대 거리
+  const fat0 = p.fatigue || 1;                        // 호랑이 피로도
+  const tired = (f, r) => f * (r.crossed ? TIGER_TIRE : 1);
+  const powSd = L.powSd * (POWER_PERIOD / p.ch.period) * (has(p, 'chick') ? 0.5 : 1);  // 막대가 빠르면 오차↑, 병아리는 길잡이 눈
   const errR = (d, Rk) => d * L.angSd * Math.PI / 180 + powSd * Rk;
   const hazard = (pt, r) => {               // 착지 지점 주변의 위험(물/상대 땅) 비율
     r = clamp(r * 1.3, 0.8, 6);
@@ -453,7 +505,7 @@ function aiDecide(p) {
       tot++;
       if (x < 0 || y < 0 || x >= W || y >= H) continue;
       const i = y * W + x;
-      if (terrain[i] === WATER || owner[i] === opp) bad++;
+      if ((terrain[i] === WATER && !swim) || (owner[i] === opp && !trick)) bad++;
     }
     return tot ? bad / tot : 0;
   };
@@ -466,17 +518,18 @@ function aiDecide(p) {
     }
     c.sort((a, b) => b.s - a.s);
     for (let k = 0; k < Math.min(8, c.length); k++) {
-      const h = c[k], r = sim(q, Math.atan2(h.y - q.y, h.x - q.x), h.d);
+      const h = c[k], r = go(q, Math.atan2(h.y - q.y, h.x - q.x), h.d);
       if (owner[idxOf(r.x, r.y)] === me) return h;
     }
     return null;
   };
   const randomShot = () => ({ angle: rnd() * Math.PI * 2, power: 0.25 + rnd() * 0.7 });
+  const MM = maxMoves(p), k = p.path.length;
 
   let target = null;
-  if (p.path.length === 0) {
+  if (k === 0) {
     if (rnd() < L.randomChance) return finish(randomShot());
-    // 출발점 후보: 빈 땅과 맞닿은 내 땅 가장자리
+    // 출발점 후보: 빈 땅·상대 땅과 맞닿은 내 땅 가장자리
     let bound = [];
     for (let i = 0; i < W * H; i++) {
       if (owner[i] !== me) continue;
@@ -488,44 +541,45 @@ function aiDecide(p) {
     let best = null;
     for (let n = 0; n < L.N; n++) {
       const S = cellCenter(bound[(rnd() * bound.length) | 0]);
-      const a1 = rnd() * Math.PI * 2, d1 = (0.3 + 0.67 * rnd()) * R(0);
-      const r1 = sim(S, a1, d1);
-      if (!neutral(r1)) continue;
-      const f1 = hazard(r1, errR(d1, R(0)));
-      const h1 = findHome(r1, R(1));                               // 2번 만에 돌아오는 계획
+      const a1 = rnd() * Math.PI * 2, d1 = (0.3 + 0.67 * rnd()) * R(0) * fat0;
+      const r1 = go(S, a1, d1);
+      if (!canStop(r1)) continue;
+      const f1 = tired(fat0, r1);
+      const z1 = hazard(r1, errR(d1, R(0) * fat0));
+      const h1 = findHome(r1, R(1) * f1);                          // 2번 만에 돌아오는 계획
       if (h1) {
-        const sc = val([S, r1, h1]) * Math.max(0, 1 - L.riskW * 0.5 * f1);
+        const sc = val([S, r1, h1]) * Math.max(0, 1 - L.riskW * 0.5 * z1);
         if (!best || sc > best.sc) best = { sc, S, a: a1, d: d1 };
       }
-      const a2 = rnd() * Math.PI * 2, d2 = (0.3 + 0.67 * rnd()) * R(1);   // 3번 만에 돌아오는 계획
-      const r2 = sim(r1, a2, d2);
-      if (!neutral(r2)) continue;
-      const h2 = findHome(r2, R(2));
+      const a2 = rnd() * Math.PI * 2, d2 = (0.3 + 0.67 * rnd()) * R(1) * f1;   // 3번 만에 돌아오는 계획
+      const r2 = go(r1, a2, d2);
+      if (!canStop(r2)) continue;
+      const h2 = findHome(r2, R(2) * tired(f1, r2));
       if (!h2) continue;
-      const sc = val([S, r1, r2, h2]) * Math.max(0, 1 - L.riskW * 0.5 * (f1 + hazard(r2, errR(d2, R(1)))));
+      const sc = val([S, r1, r2, h2]) * Math.max(0, 1 - L.riskW * 0.5 * (z1 + hazard(r2, errR(d2, R(1) * f1))));
       if (!best || sc > best.sc) best = { sc, S, a: a1, d: d1 };
     }
     if (!best || best.sc <= 0) return finish(randomShot());
     p.pos = { x: best.S.x, y: best.S.y }; p.start = { x: best.S.x, y: best.S.y };
-    return finish({ angle: best.a, power: best.d / R(0) });
+    return finish({ angle: best.a, power: best.d / (R(0) * fat0) });
   }
-  if (p.path.length === 1) {
-    const S = p.start, q = p.pos;
+  if (k < MM - 1) {        // 아직 한 번 더 들렀다 올 여유가 있음
+    const S = p.start, q = p.pos, Rk = R(k) * fat0;
     let best = null;
-    const h0 = findHome(q, R(1));
-    if (h0) best = { sc: val([S, q, h0]), t: h0 };
+    const h0 = findHome(q, Rk);
+    if (h0) best = { sc: val([S, ...p.path, h0]), t: h0 };
     for (let n = 0; n < L.N; n++) {
-      const a2 = rnd() * Math.PI * 2, d2 = (0.3 + 0.67 * rnd()) * R(1);
-      const r2 = sim(q, a2, d2);
-      if (!neutral(r2)) continue;
-      const h = findHome(r2, R(2));
+      const a2 = rnd() * Math.PI * 2, d2 = (0.3 + 0.67 * rnd()) * Rk;
+      const r2 = go(q, a2, d2);
+      if (!canStop(r2)) continue;
+      const h = findHome(r2, R(k + 1) * tired(fat0, r2));
       if (!h) continue;
-      const sc = val([S, q, r2, h]) * Math.max(0, 1 - L.riskW * 0.5 * hazard(r2, errR(d2, R(1))));
+      const sc = val([S, ...p.path, r2, h]) * Math.max(0, 1 - L.riskW * 0.5 * hazard(r2, errR(d2, Rk)));
       if (!best || sc > best.sc) best = { sc, t: r2 };
     }
     target = best ? best.t : null;
   } else {
-    target = findHome(p.pos, R(2));
+    target = findHome(p.pos, R(k) * fat0);
   }
   if (!target) {  // 어쩔 수 없으면 가장 가까운 내 땅으로
     let bd = 1e9;
@@ -535,7 +589,7 @@ function aiDecide(p) {
     }
   }
   const dx = target.x - p.pos.x, dy = target.y - p.pos.y;
-  return finish({ angle: Math.atan2(dy, dx), power: Math.min(1, Math.hypot(dx, dy) / R(p.path.length)) });
+  return finish({ angle: Math.atan2(dy, dx), power: Math.min(1, Math.hypot(dx, dy) / (R(k) * fat0)) });
 
   function finish(shot) { // 난이도에 따른 조준 오차 추가
     return { angle: shot.angle + gauss() * L.angSd * Math.PI / 180, power: clamp(shot.power + gauss() * powSd, 0.02, 1) };
@@ -561,10 +615,11 @@ function newGame(cfg) {
   const mk = (id, ch, isAI) => {
     const b = BASES[id];
     return { id, ch, isAI, pos: { ...b }, start: { ...b }, path: [], movesLeft: MOVES_TOTAL,
-      angle: Math.atan2(H / 2 - b.y, W / 2 - b.x), owned: 0 };
+      angle: Math.atan2(H / 2 - b.y, W / 2 - b.x), owned: 0, fatigue: 1, tricks: ch.id === 'fox' ? FOX_TRICKS : 0 };
   };
   G = { cfg, level: cfg.level, players: [null, mk(1, myChar, false), mk(2, aiChar, true)],
     current: 1, phase: 'aim', power: 0, anim: null, fx: [], flash: null, over: false };
+  bearId = G.players.findIndex(q => q && q.ch.id === 'bear'); if (bearId < 0) bearId = 0;
   renderTerrain();
   renderOwner();
   setupHud();
@@ -576,42 +631,59 @@ function newGame(cfg) {
 
 function launch(p, angle, power) {
   SFX.chargeStop(); SFX.play('launch', 0, power);
-  const r = sim(p.pos, angle, power * reachOf(p));
+  const r = simFor(p, p.pos, angle, power * reachOf(p));
   const dist = Math.hypot(r.x - p.pos.x, r.y - p.pos.y);
   G.phase = 'moving';
-  G.anim = { p, from: { ...p.pos }, to: { x: r.x, y: r.y }, t0: performance.now(), dur: 260 + dist * 24, blocked: r.blocked };
+  G.anim = { p, from: { ...p.pos }, to: { x: r.x, y: r.y }, t0: performance.now(), dur: 260 + dist * 24, blocked: r.blocked, crossed: r.crossed, angle };
   setPhaseUI();
 }
 
-function resolveMove(p, blocked) {
+function resolveMove(p, info) {
   p.movesLeft--;
   const i = idxOf(p.pos.x, p.pos.y), opp = 3 - p.id, who = p.isAI ? '컴퓨터' : '';
-  if (blocked === 'mount') { addFx('ring', p.pos, '#9a8a78'); SFX.play('bump'); }
+  const ga = who ? who + '가 ' : '', wo = who ? who + ' ' : '';
+  const pre = [];                          // 개인기 알림 (결과 메시지 위에 함께 표시)
+  const fl = msg => fail(p, [...pre, msg].join('\n'));
+  if (info.bounced) pre.push(`🦘 ${wo}깡충! 한 번 더 뛰었어요`);
+  if (info.crossed) { pre.push(`⛰️ ${wo}호랑이가 산을 넘었어요!`); SFX.play('magic'); }
+  if (info.blocked === 'mount') { addFx('ring', p.pos, '#9a8a78'); SFX.play('bump'); }
   else if (terrain[i] !== WATER) SFX.play('land');
-  if (terrain[i] === WATER) { addFx('splash', p.pos, '#bfe6ff'); SFX.play('splash'); return fail(p, `💦 풍덩! ${who ? who + '가 ' : ''}물에 빠졌어요`); }
-  if (owner[i] === opp) { addFx('ring', p.pos, '#ff4444'); SFX.play('death', 0.08); return fail(p, `💀 ${who ? who + '가 ' : ''}상대 땅에 멈춰서 죽었어요`); }
+  if (terrain[i] === WATER) {
+    if (!has(p, 'penguin')) { addFx('splash', p.pos, '#bfe6ff'); SFX.play('splash'); return fl(`💦 풍덩! ${ga}물에 빠졌어요`); }
+    addFx('ring', p.pos, '#bfe6ff'); SFX.play('swim');
+    pre.push(`🏊 ${wo}펭귄 수영! 물 위에서 버텨요`);
+  }
+  if (owner[i] === opp) {
+    if (has(p, 'fox') && p.tricks > 0) {
+      p.tricks--; addFx('ring', p.pos, '#ffcc33'); SFX.play('magic');
+      pre.push(`🎭 ${wo}둔갑술! 상대 땅에서 살아남았어요 (남은 ${p.tricks}번)`);
+    } else { addFx('ring', p.pos, '#ff4444'); SFX.play('death', 0.08); return fl(`💀 ${ga}상대 땅에 멈춰서 죽었어요`); }
+  }
   if (owner[i] === p.id) {
-    if (p.path.length === 0) { p.start = { ...p.pos }; toast(`${who ? who + ': ' : ''}내 땅 안에서 이동`); return; }
+    if (p.path.length === 0) { p.start = { ...p.pos }; p.fatigue = 1; toast([...pre, `${who ? who + ': ' : ''}내 땅 안에서 이동`].join('\n')); return; }
     const pts = [p.start, ...p.path, { ...p.pos }];
     const q = G.players[opp];
     const r = applyCapture(p, q, pts);
     G.flash = { pts, color: p.ch.color, t0: performance.now() };
     addFx('ring', p.pos, p.ch.color);
     if (r.died) addFx('ring', q.pos, '#ff4444');
-    p.path = []; p.start = { ...p.pos };
+    p.path = []; p.start = { ...p.pos }; p.fatigue = 1;
     renderOwner();
     if (!p.isAI) SFX.play(r.stolen ? 'steal' : r.gain > 0 ? 'claim' : 'empty', 0.12);
     else SFX.play(r.stolen ? 'lost' : r.gain > 0 ? 'aiClaim' : 'empty', 0.12);
+    if (r.bonus) SFX.play('magic', 0.5);
     if (r.died) SFX.play(p.isAI ? 'death' : 'kill', 0.55);
     const pc = n => (n / totalLand * 100).toFixed(1) + '%';
-    const m = [];
+    const m = [...pre];
     if (!p.isAI) {
       m.push(r.gain > 0 ? `🎉 +${pc(r.gain)} 땅 차지!` : '둘러싼 땅이 없어요');
+      if (r.bonus) m.push(`🎋 판다의 넉넉한 품! 둘레 +${pc(r.bonus)}`);
       if (r.stolen) m.push(`⚔️ 상대 땅 ${pc(r.stolen)} 빼앗음`);
       if (r.freed) m.push(`✂️ 끊긴 상대 땅 ${pc(r.freed)}는 빈 땅으로`);
       if (r.died) m.push('💀 컴퓨터 돌이 내 땅에 갇혀 죽었어요');
     } else {
       m.push(r.gain > 0 ? `🤖 컴퓨터 +${pc(r.gain)} 땅 차지` : '🤖 컴퓨터: 둘러싼 땅이 없어요');
+      if (r.bonus) m.push(`🎋 컴퓨터 판다의 넉넉한 품! 둘레 +${pc(r.bonus)}`);
       if (r.stolen) m.push(`😱 내 땅 ${pc(r.stolen)} 빼앗김`);
       if (r.freed) m.push(`✂️ 끊긴 내 땅 ${pc(r.freed)}가 빈 땅이 됐어요`);
       if (r.died) m.push('💀 내 돌이 컴퓨터 땅에 갇혀 죽었어요');
@@ -621,10 +693,12 @@ function resolveMove(p, blocked) {
     return;
   }
   p.path.push({ ...p.pos });
-  if (p.path.length >= 3) { SFX.play('fail', 0.15); return fail(p, `😵 ${who ? who + '가 ' : ''}3번 안에 못 돌아왔어요`); }
+  if (p.path.length >= maxMoves(p)) { SFX.play('fail', 0.15); return fl(`😵 ${ga}${maxMoves(p)}번 안에 못 돌아왔어요`); }
+  if (info.crossed) { p.fatigue = (p.fatigue || 1) * TIGER_TIRE; pre.push('😮‍💨 지쳐서 남은 거리 -25%'); }
+  if (pre.length) toast(pre.join('\n'));
 }
 function fail(p, msg) {
-  p.pos = { ...p.start }; p.path = [];
+  p.pos = { ...p.start }; p.path = []; p.fatigue = 1;
   toast(msg);
 }
 
@@ -777,6 +851,15 @@ function draw(now) {
     ctx.beginPath(); ctx.arc(P(cur.pos.x), P(cur.pos.y), P(reachOf(cur)), 0, Math.PI * 2); ctx.stroke();
     ctx.setLineDash([]);
   }
+  // 병아리 길잡이 눈: 힘 조절 중 도착 지점 미리 보기
+  if (!G.over && has(cur, 'chick') && (G.phase === 'power' || G.phase === 'aiPower')) {
+    const r = simFor(cur, cur.pos, cur.angle, G.power * reachOf(cur));
+    ctx.strokeStyle = 'rgba(255,240,150,.9)'; ctx.lineWidth = P(0.25); ctx.setLineDash([P(0.4), P(0.4)]);
+    ctx.beginPath(); ctx.moveTo(P(cur.pos.x), P(cur.pos.y)); ctx.lineTo(P(r.x), P(r.y)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.lineWidth = P(0.3);
+    ctx.beginPath(); ctx.arc(P(r.x), P(r.y), P(1.2), 0, 7); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(P(r.x - 1.8), P(r.y)); ctx.lineTo(P(r.x + 1.8), P(r.y)); ctx.moveTo(P(r.x), P(r.y - 1.8)); ctx.lineTo(P(r.x), P(r.y + 1.8)); ctx.stroke();
+  }
   // 경로
   for (let id = 1; id <= 2; id++) {
     const p = G.players[id];
@@ -892,11 +975,19 @@ function loop(now) {
     const a = G.anim;
     if (now - a.t0 >= a.dur) {
       a.p.pos = { ...a.to };
-      G.anim = null; G.phase = 'wait';
-      resolveMove(a.p, a.blocked);
-      updateHud(); setPhaseUI();
-      const g = G;
-      setTimeout(() => { if (G === g && !G.over) nextTurn(); }, 750);
+      const ii = idxOf(a.p.pos.x, a.p.pos.y);
+      if (!a.bounced && has(a.p, 'rabbit') && (terrain[ii] === WATER || owner[ii] === 3 - a.p.id)) {
+        // 토끼: 위험한 곳이면 같은 방향으로 4칸 더 깡충
+        const r = sim(a.p.pos, a.angle, 4);
+        addFx('ring', a.p.pos, '#ffffff'); SFX.play('pop');
+        G.anim = { ...a, from: { ...a.p.pos }, to: { x: r.x, y: r.y }, t0: now, dur: 320, bounced: true, blocked: r.blocked || a.blocked };
+      } else {
+        G.anim = null; G.phase = 'wait';
+        resolveMove(a.p, a);
+        updateHud(); setPhaseUI();
+        const g = G;
+        setTimeout(() => { if (G === g && !G.over) nextTurn(); }, 750);
+      }
     }
   }
   if (G.phase === 'power' || G.phase === 'aiPower') SFX.chargeSet(G.power);
@@ -973,6 +1064,8 @@ const SFX = (() => {
     empty:  t => tone(330, t, 0.2, { type: 'triangle', vol: 0.12 }),
     aiClaim:t => notes([392, 494], t, 0.09, { type: 'triangle', vol: 0.12, dur: 0.22 }),
     lost:   t => notes([494, 415, 349, 262], t, 0.13, { type: 'sawtooth', vol: 0.07, dur: 0.3 }),
+    magic:  t => notes([1047, 1319, 1568, 2093], t, 0.05, { vol: 0.09, dur: 0.25 }),
+    swim:   t => { noise(t, 0.3, { f: 1500, to: 400, vol: 0.18 }); for (let k = 0; k < 3; k++) tone(500 + k * 150, t + 0.08 + k * 0.06, 0.07, { to: 900, vol: 0.07 }); },
     myTurn: t => { tone(880, t, 0.14, { vol: 0.09 }); tone(1320, t + 0.08, 0.22, { vol: 0.07 }); },
     win:    t => { notes([523, 659, 784, 1047], t, 0.12, { type: 'triangle', vol: 0.22, dur: 0.3 });
                    notes([784, 1047], t + 0.6, 0.15, { type: 'triangle', vol: 0.22, dur: 0.6 });
@@ -1037,7 +1130,7 @@ function setupHud() {
   for (let id = 1; id <= 2; id++) {
     const p = G.players[id], el = $('pc' + id);
     el.querySelector('.em').textContent = p.ch.emoji;
-    el.querySelector('.nm').textContent = (id === 1 ? '나 · ' : '컴퓨터 · ') + p.ch.name + (id === 2 ? ` (${LEVELS[G.level].name})` : '');
+    el.querySelector('.p4').style.display = maxMoves(p) === 4 ? '' : 'none';
     el.querySelector('.pct').style.color = shade(p.ch.color, 0.35);
   }
 }
@@ -1045,6 +1138,9 @@ function updateHud() {
   for (let id = 1; id <= 2; id++) {
     const p = G.players[id], el = $('pc' + id);
     p.owned = countOwned(id);
+    el.querySelector('.nm').textContent = (id === 1 ? '나 · ' : '컴퓨터 · ') + p.ch.name + (id === 2 ? ` (${LEVELS[G.level].name})` : '') +
+      ` · ${p.ch.skill.icon}` + (has(p, 'fox') ? `×${p.tricks}` : '');
+    el.querySelector('.nm').title = p.ch.skill.name + ': ' + p.ch.skill.desc;
     el.querySelector('.pct').textContent = (p.owned / totalLand * 100).toFixed(1) + '%';
     el.querySelectorAll('.pips span').forEach((s, k) => s.classList.toggle('on', k < p.path.length));
     el.querySelector('.reach').textContent = Math.round(reachOf(p)) + '칸';
@@ -1060,8 +1156,8 @@ function setPhaseUI() {
     actBtn.disabled = false; actBtn.textContent = '💪 힘 조절 시작';
     const p = G.players[1];
     $('hint').textContent = p.path.length === 0
-      ? '📍 내 땅 어디든 눌러(또는 돌을 끌어) 출발 위치 선택 · 방향을 정하세요'
-      : `${p.path.length + 1}번째 이동 · 지쳐서 최대 ${Math.round(reachOf(p))}칸 · ${3 - p.path.length}번 안에 내 땅으로!`;
+      ? `📍 내 땅 어디든 눌러(또는 돌을 끌어) 출발 위치 선택 · 개인기 ${p.ch.skill.icon} ${p.ch.skill.name}`
+      : `${p.path.length + 1}번째 이동 · 지쳐서 최대 ${Math.round(reachOf(p))}칸 · ${maxMoves(p) - p.path.length}번 안에 내 땅으로!`;
   } else if (G.phase === 'power') {
     actBtn.disabled = false; actBtn.textContent = '✋ 멈춰!';
     $('hint').textContent = '원하는 힘에서 멈추세요 (막대나 지도를 눌러도 돼요)';
@@ -1232,8 +1328,9 @@ function buildMenu() {
     b.innerHTML = `<div class="em">${C.emoji}</div><div class="nmrow"><span class="dot" style="background:${C.color}"></span>${C.name}</div>` +
       statRow('거리', C.range, '#ff9f43') + statRow('지구력', C.stamina, '#4cd964') +
       `<div class="stat"><span class="k">막대</span>${speed}</div>` +
-      `<div class="legs">1→2→3번: <b>${[0, 1, 2].map(k => Math.round(reachK(C, k))).join(' → ')}</b>칸</div>` +
-      `<div class="cdesc">${C.desc}</div>`;
+      `<div class="legs">${C.id === 'unicorn' ? '1→2→3→4번' : '1→2→3번'}: <b>${(C.id === 'unicorn' ? [0, 1, 2, 3] : [0, 1, 2]).map(k => Math.round(reachK(C, k))).join(' → ')}</b>칸</div>` +
+      `<div class="cdesc">${C.desc}</div>` +
+      `<div class="skill">${C.skill.icon} <b>${C.skill.name}</b><br>${C.skill.desc}</div>`;
     b.onclick = () => { sel.char = C.id; buildMenu(); };
     ch.appendChild(b);
   }
