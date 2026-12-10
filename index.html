@@ -69,11 +69,11 @@ button{font:inherit;color:inherit}
 .pcard .em{font-size:30px;line-height:1}
 .pcard .nm{font-size:12px;color:var(--muted);white-space:nowrap}
 .pcard .pct{font-weight:800;font-size:20px;line-height:1.1}
-.pips{display:flex;gap:3px;margin-top:3px}
+.pips{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:3px}
 .pips span{width:9px;height:9px;border-radius:50%;background:#ffffff2a}
 .pips span.on{background:var(--accent)}
 .pips .reach{font-style:normal;font-size:10.5px;color:var(--muted);margin-left:3px;line-height:9px}
-.center-info{text-align:center;font-size:12px;color:var(--muted);min-width:0;flex:1}
+.center-info{text-align:center;font-size:12px;color:var(--muted);min-width:96px;flex:1 1 96px}
 #turnText{font-weight:800;color:var(--text);font-size:16px}
 #menuBtn,#muteBtn{background:none;border:1px solid #ffffff30;border-radius:8px;padding:2px 10px;font-size:12px;margin-top:4px;cursor:pointer;color:var(--muted)}
 .board{grid-area:board;position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:6px;touch-action:none}
@@ -102,8 +102,48 @@ button{font:inherit;color:inherit}
 .toast{position:absolute;left:50%;top:14%;transform:translate(-50%,0);background:#000d;padding:10px 20px;border-radius:20px;
   font-weight:800;font-size:17px;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s;white-space:pre-line;text-align:center;width:max-content;max-width:92%;line-height:1.45;z-index:5}
 .toast.show{opacity:1;transform:translate(-50%,-8px)}
+/* ---------- 성장 · 코인 · 상점 · 아이템 ---------- */
+.topbar{display:flex;justify-content:center;margin:-8px 0 8px}
+.coins{display:inline-flex;align-items:center;gap:6px;background:#00000040;border:1px solid #ffd76a66;color:#ffe08a;border-radius:999px;padding:5px 14px;font-weight:800;font-size:15px}
+.charopt .art{width:92px;height:92px;margin:0 auto;display:block}
+.charopt .lvrow{display:flex;align-items:center;gap:6px;font-size:11px;color:#ffe08a;margin:3px 0 2px;text-align:left}
+.charopt .lvrow b{display:inline;font-size:12.5px;margin:0}
+.xpbar{flex:1;height:6px;border-radius:3px;background:#ffffff18;overflow:hidden;display:block}
+.xpbar i{display:block;height:100%;background:#ffd23f;border-radius:3px}
+.evo{display:flex;justify-content:center;gap:2px;margin-top:6px}
+.evo div{text-align:center;font-size:9.5px;color:var(--muted);width:46px;line-height:1.2}
+.evo img{width:38px;height:38px;display:block;margin:0 auto}
+.evo .lock img{filter:brightness(0) opacity(.3)}
+.evo .cur{color:#ffe08a;font-weight:800}
+.skill .now{color:#9ff0a8}
+.shopgrp{font-size:13px;color:#ffe08a;margin:12px 0 6px;font-weight:800}
+.shop{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.shopitem{background:var(--panel);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start}
+.shopitem .ic{font-size:30px;line-height:1.1}
+.shopitem .bd{flex:1;min-width:0}
+.shopitem .t{font-weight:800;font-size:14.5px}
+.shopitem .t .own{font-weight:400;color:var(--muted);font-size:12px;margin-left:4px}
+.shopitem .d{font-size:11.5px;color:var(--muted);line-height:1.4;margin:2px 0 6px}
+.shopitem button{background:var(--accent);color:#2a2200;border:none;border-radius:9px;padding:5px 12px;font-weight:800;font-size:13px;cursor:pointer}
+.shopitem button:disabled{background:#ffffff20;color:#ffffff70;cursor:default}
+.items{display:flex;flex-wrap:wrap;gap:6px}
+.items:empty{display:none}
+.items button{background:#ffffff14;border:1px solid #ffffff30;border-radius:999px;padding:3px 10px;font-size:14px;cursor:pointer;white-space:nowrap}
+.items button:disabled{opacity:.35;cursor:default}
+.items button.on{border-color:var(--accent);background:#ffcc3340;opacity:1}
+.pcard .em img{width:42px;height:42px;display:block}
+.pips .buffs{font-style:normal;font-size:11px;margin-left:2px;line-height:11px}
+.pcard{flex:0 1 auto}
+.modal .score img{width:72px;height:72px;display:block;margin:0 auto 4px}
+.reward{background:#00000030;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.65;margin:-8px 0 10px;text-align:left}
+.reward .xpbar{height:8px;margin:2px 0 4px}
+.evoshow{text-align:center;margin:4px 0 2px;font-weight:800;color:#ffe08a}
+.evoshow img{width:120px;height:120px;display:block;margin:0 auto;animation:evoPop 1s ease-out}
+@keyframes evoPop{0%{transform:scale(.2) rotate(-25deg);filter:brightness(4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@media (max-width:420px){ .pcard .em img{width:32px;height:32px} }
+
 .modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
-.modal .box{background:var(--panel);padding:26px 22px;border-radius:20px;text-align:center;width:100%;max-width:360px}
+.modal .box{background:var(--panel);padding:26px 22px;border-radius:20px;text-align:center;width:100%;max-width:360px;max-height:94vh;overflow:auto}
 .modal h2{font-size:30px;margin:0 0 10px}
 .modal .score{display:flex;justify-content:space-around;margin:16px 0 22px;font-size:15px}
 .modal .score b{display:block;font-size:26px}
@@ -119,6 +159,7 @@ button{font:inherit;color:inherit}
   <button class="muteFloat" id="muteBtn2"></button>
   <h1>🪨 땅따먹기</h1>
   <p class="sub">컴퓨터와 번갈아 돌을 튕겨 더 넓은 땅을 차지하세요!</p>
+  <div class="topbar"><span class="coins" id="coinTop"></span></div>
 
   <div class="section">
     <h2>① 난이도</h2>
@@ -136,6 +177,11 @@ button{font:inherit;color:inherit}
   </div>
 
   <div class="section">
+    <h2>④ 🛒 상점 <span class="coins" id="coinShop" style="margin-left:auto;font-size:13px;padding:3px 12px"></span></h2>
+    <div id="shopOpts"></div>
+  </div>
+
+  <div class="section">
     <h2>📖 게임 방법</h2>
     <div class="howto">
       <ol>
@@ -150,6 +196,9 @@ button{font:inherit;color:inherit}
         <li>🐾 캐릭터마다 능력치가 달라요. <b>멀리 가는 캐릭터</b>일수록 에너지 막대가 <b>빨라서</b> 조절이 어렵고, 가까이 가는 캐릭터는 막대가 느려서 정확하게 맞추기 쉬워요.</li>
         <li>💧 <b>지구력</b>: 한 번 출발하면 2번째, 3번째 이동은 지쳐서 갈 수 있는 거리가 줄어들어요. 지구력이 높을수록 덜 줄어요. (점선 원 = 이번에 갈 수 있는 최대 거리)</li>
         <li>✨ <b>개인기</b>: 캐릭터마다 특별한 능력이 있어요. 펭귄은 물에서 버티고, 호랑이는 산을 넘고(대신 금세 지쳐요), 유니콘은 4번까지 갈 수 있어요. 캐릭터 카드에서 확인하세요!</li>
+        <li>🌱 <b>성장</b>: 게임을 하면 캐릭터가 경험치를 얻어 레벨업해요(최대 Lv10). 레벨마다 거리·지구력이 늘고, <b>Lv4·Lv8에 진화</b>하면 모습이 바뀌고 개인기도 더 강해져요.</li>
+        <li>🪙 <b>코인</b>: 처음에 200개. 이기면(어려운 난이도일수록) 더 많이 받고, 레벨업·진화하면 보너스 코인!</li>
+        <li>🛒 <b>아이템</b>: 상점에서 사서 게임 중 아래쪽 아이템 버튼으로 써요(내 차례에 1개). 💣🪤🦈 함정은 지도에 몰래 설치하면 컴퓨터는 몰라요. 중급 이상 컴퓨터도 몰래 함정을 깔아요 — 📡 탐지기로 찾아내거나 🛡️ 방패로 버티세요! 함정이 있는 땅을 둘러싸서 차지하면 함정이 사라져요.</li>
         <li>기회를 다 쓰거나 누군가 땅의 50%를 넘기면 게임 끝!</li>
       </ol>
       PC: ← → 방향키로 방향, 스페이스바로 힘 조절/멈춤, M 키로 소리 켜기/끄기
@@ -164,7 +213,7 @@ button{font:inherit;color:inherit}
   <div class="hud">
     <div class="pcard" id="pc1">
       <div class="em"></div>
-      <div><div class="nm"></div><div class="pct">0%</div><div class="pips"><span></span><span></span><span></span><span class="p4"></span><em class="reach"></em></div></div>
+      <div><div class="nm"></div><div class="pct">0%</div><div class="pips"><span></span><span></span><span></span><span class="p4"></span><span class="p5"></span><em class="reach"></em><em class="buffs"></em></div></div>
     </div>
     <div class="center-info">
       <div id="turnText">나의 차례</div>
@@ -173,7 +222,7 @@ button{font:inherit;color:inherit}
     </div>
     <div class="pcard" id="pc2">
       <div class="em"></div>
-      <div><div class="nm"></div><div class="pct">0%</div><div class="pips"><span></span><span></span><span></span><span class="p4"></span><em class="reach"></em></div></div>
+      <div><div class="nm"></div><div class="pct">0%</div><div class="pips"><span></span><span></span><span></span><span class="p4"></span><span class="p5"></span><em class="reach"></em><em class="buffs"></em></div></div>
     </div>
   </div>
   <div class="board" id="board">
@@ -183,6 +232,7 @@ button{font:inherit;color:inherit}
   <div class="ctrl">
     <canvas id="dial"></canvas>
     <div class="powerbox">
+      <div class="items" id="items"></div>
       <div id="hint"></div>
       <div class="bar" id="bar"><div class="fill" id="fill"></div><div class="ticks"></div><div class="lbl" id="barLbl">힘 0%</div></div>
       <button id="actBtn">💪 힘 조절 시작</button>
@@ -199,6 +249,7 @@ button{font:inherit;color:inherit}
       <div><span id="resEm1"></span> 나<b id="resP1"></b></div>
       <div><span id="resEm2"></span> 컴퓨터<b id="resP2"></b></div>
     </div>
+    <div class="reward" id="resReward"></div>
     <button class="primary" id="againBtn">같은 지도로 다시 하기</button>
     <button class="secondary" id="toMenuBtn">메뉴로</button>
   </div>
@@ -243,26 +294,90 @@ for (const c of CHARS) {
   c.period = Math.round(2400 - 170 * (c.range - 1)); // 막대 왕복 시간 (병아리 2230ms ~ 토끼 1040ms)
   c.ret = 0.6 + 0.04 * c.stamina;               // 다음 이동마다 거리 유지 비율 (68%~96%)
 }
-// 캐릭터별 개인기
+// 캐릭터별 개인기 (up = 성장 단계 1·2·3별 세기)
 const SKILLS = {
-  rabbit:  { icon: '🦘', name: '깡충 한 번 더', desc: '물이나 상대 땅에 떨어지면 같은 방향으로 4칸 더 튀어 올라요' },
-  tiger:   { icon: '⛰️', name: '산 넘기',       desc: '산을 넘어갈 수 있어요. 대신 산을 넘으면 남은 이동 거리가 25%씩 줄어요' },
-  fox:     { icon: '🎭', name: '둔갑술',        desc: '상대 땅에 멈춰도 죽지 않아요 (게임당 2번)' },
-  unicorn: { icon: '🌈', name: '무지개 날개',   desc: '3번이 아니라 4번 안에만 내 땅으로 돌아오면 돼요' },
-  panda:   { icon: '🎋', name: '넉넉한 품',     desc: '땅을 차지할 때 둘레의 빈 땅 1칸을 더 가져요' },
-  bear:    { icon: '🛡️', name: '곰의 영역',     desc: '곰의 땅은 둘러싸여도 빼앗기지 않아요' },
-  penguin: { icon: '🏊', name: '수영',          desc: '물에 멈춰도 빠지지 않아요. 물 위에서 다음 이동을 할 수 있어요' },
-  chick:   { icon: '👀', name: '길잡이 눈',     desc: '힘을 조절할 때 도착할 곳이 미리 보여요' },
+  rabbit:  { icon: '🦘', name: '깡충 한 번 더', desc: '물이나 상대 땅에 떨어지면 같은 방향으로 한 번 더 튀어 올라요', up: ['3칸 더 깡충', '4칸 더 깡충', '6칸 더 깡충'] },
+  tiger:   { icon: '⛰️', name: '산 넘기',       desc: '산을 넘어갈 수 있어요. 대신 산을 넘으면 지쳐서 남은 이동 거리가 줄어요', up: ['넘을 때마다 거리 -35%', '넘을 때마다 거리 -25%', '넘을 때마다 거리 -15%'] },
+  fox:     { icon: '🎭', name: '둔갑술',        desc: '상대 땅에 멈춰도 죽지 않아요', up: ['게임당 1번', '게임당 2번', '게임당 3번'] },
+  unicorn: { icon: '🌈', name: '무지개 날개',   desc: '3번보다 더 많은 이동 안에 내 땅으로 돌아오면 돼요', up: ['4번 안에', '4번 안에 + 마지막 이동 ×1.2', '5번 안에 + 마지막 이동 ×1.2'] },
+  panda:   { icon: '🎋', name: '넉넉한 품',     desc: '땅을 차지할 때 둘레의 빈 땅을 더 가져요', up: ['상하좌우 1칸', '대각선까지 1칸', '둘레 2칸'] },
+  bear:    { icon: '🐾', name: '곰의 영역',     desc: '곰의 땅은 둘러싸여도 빼앗기지 않아요', up: ['영역 지키기', '+ 첫 이동 거리 ×1.15', '+ 첫 이동 거리 ×1.3'] },
+  penguin: { icon: '🏊', name: '수영',          desc: '물에 멈춰도 빠지지 않아요. 물 위에서 다음 이동을 할 수 있어요', up: ['물에서 버티기', '+ 물에서 출발하면 거리 ×1.15', '+ 거리 ×1.3 · 🦈상어도 못 물어요'] },
+  chick:   { icon: '👀', name: '길잡이 눈',     desc: '힘을 조절할 때 도착할 곳이 미리 보여요', up: ['막대 기본 속도', '막대 20% 더 느리게', '막대 40% 더 느리게'] },
 };
 for (const c of CHARS) c.skill = SKILLS[c.id];
-const FOX_TRICKS = 2;            // 여우 둔갑술 횟수
-const TIGER_TIRE = 0.75;         // 호랑이가 산을 넘을 때마다 남은 거리 비율
+
+/* ---- 성장: 레벨 1~10, Lv4·Lv8에 진화 ---- */
+const STAGE_NAMES = {
+  rabbit: ['아기 토끼', '토끼', '달토끼'],       tiger: ['아기 호랑이', '호랑이', '백두산 호랑이'],
+  fox: ['아기 여우', '여우', '구미호'],          unicorn: ['망아지', '유니콘', '무지개 유니콘'],
+  panda: ['아기 판다', '판다', '대왕 판다'],     bear: ['아기 곰', '곰', '반달가슴곰 대장'],
+  penguin: ['아기 펭귄', '펭귄', '황제펭귄'],    chick: ['병아리', '중닭', '수탉'],
+};
+const MAX_LV = 10, EVO_LV = [1, 4, 8];
+const stageOf = lv => lv >= EVO_LV[2] ? 3 : lv >= EVO_LV[1] ? 2 : 1;
+const xpNeed = lv => 100 + 50 * (lv - 1);          // 다음 레벨까지 필요한 경험치
+// 레벨별 능력치: 레벨마다 거리 +2.5%, 지구력(거리 유지율) +0.8%p
+function statsFor(ch, lv) {
+  const stage = stageOf(lv);
+  return { lv, stage, name: STAGE_NAMES[ch.id][stage - 1],
+    maxD: ch.maxD * (1 + 0.025 * (lv - 1)),
+    ret: Math.min(0.99, ch.ret + 0.008 * (lv - 1)),
+    period: Math.round(ch.period * (ch.id === 'chick' ? [1, 1.2, 1.4][stage - 1] : 1)) };
+}
 const has = (p, id) => !!(p && p.ch && p.ch.id === id);
-const maxMoves = p => has(p, 'unicorn') ? 4 : 3;
+const stg = p => (p && p.st ? p.st.stage : 2);
+const maxMoves = p => has(p, 'unicorn') ? (stg(p) >= 3 ? 5 : 4) : 3;
+const bounceOf = p => [3, 4, 6][stg(p) - 1];          // 토끼 깡충 거리
+const tireOf = p => [0.65, 0.75, 0.85][stg(p) - 1];   // 호랑이가 산을 넘을 때마다 남은 거리 비율
+const foxTricks = st => [1, 2, 3][st.stage - 1];       // 여우 둔갑술 횟수
 
 // 이번(k번째, 0부터) 이동에서 힘 100%일 때 갈 수 있는 거리
-const reachK = (ch, k) => ch.maxD * Math.pow(ch.ret, k);
-const reachOf = p => reachK(p.ch, p.path.length) * (p.fatigue || 1);
+const reachK = (st, k) => st.maxD * Math.pow(st.ret, k);
+function reachAt(p, k, fat) {
+  let r = reachK(p.st, k) * fat * (p.boost || 1);
+  if (k === 0 && has(p, 'bear')) r *= [1, 1.15, 1.3][stg(p) - 1];
+  if (has(p, 'unicorn') && stg(p) >= 2 && k === maxMoves(p) - 1) r *= 1.2;
+  return r;
+}
+const reachOf = p => reachAt(p, p.path.length, p.fatigue || 1) * (p.swimBoost || 1);
+
+/* ---- 아이템 ---- */
+const ITEMS = {
+  mine:   { icon: '💣', name: '지뢰',   price: 40, grp: 'atk', place: 'land',  desc: '빈 땅에 몰래 묻어요. 상대가 근처(2칸)에 멈추면 펑!' },
+  snare:  { icon: '🪤', name: '덫',     price: 30, grp: 'atk', place: 'land',  desc: '빈 땅에 놓아요. 상대가 근처를 지나가면 걸려서 그 자리에 멈춰요' },
+  shark:  { icon: '🦈', name: '상어',   price: 50, grp: 'atk', place: 'water', desc: '물에 풀어요. 근처(4칸) 물 위를 지나가는 상대를 덥석!' },
+  wind:   { icon: '🌪️', name: '돌풍',   price: 35, grp: 'atk', desc: '상대의 다음 튕기기 방향이 바람에 12~22° 휘어요' },
+  radar:  { icon: '📡', name: '탐지기', price: 30, grp: 'def', desc: '이번 판 동안 컴퓨터가 숨긴 함정이 모두 보여요' },
+  shield: { icon: '🛡️', name: '방패',   price: 60, grp: 'def', desc: '죽거나 물에 빠질 때 한 번 막아줘요. 직전 자리로 돌아가 계속!' },
+  wall:   { icon: '🏰', name: '성벽',   price: 70, grp: 'def', desc: '상대가 5번 움직이는 동안 내 땅을 빼앗기지 않아요' },
+  scope:  { icon: '🔭', name: '투시경', price: 25, grp: 'etc', desc: '이번 출발 동안 도착할 곳이 미리 보여요' },
+  drink:  { icon: '⚡', name: '에너지 드링크', price: 35, grp: 'etc', desc: '이번 출발 동안 갈 수 있는 거리 ×1.3' },
+};
+const ITEM_GROUPS = { atk: '⚔️ 공격 아이템', def: '🛡️ 방어 아이템', etc: '✨ 도움 아이템' };
+const AI_LV = { easy: 1, normal: 4, hard: 6, pro: 9 };          // 난이도별 컴퓨터 캐릭터 레벨
+const AI_ITEMS = { easy: [], normal: ['mine'], hard: ['mine', 'snare', 'wind'], pro: ['mine', 'snare', 'shark', 'wind', 'mine'] };
+const REWARD = {   // 난이도별 보상
+  coin: { easy: 30, normal: 60, hard: 100, pro: 160 }, winXp: { easy: 20, normal: 40, hard: 70, pro: 110 }, mul: { easy: 0.8, normal: 1, hard: 1.3, pro: 1.6 },
+};
+
+/* ---- 저장 (이 브라우저에만 저장) ---- */
+const SAVE_KEY = 'ddang-save';
+function loadSave() {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(SAVE_KEY)); } catch (e) {}
+  if (!s || typeof s !== 'object') s = {};
+  if (!Number.isFinite(s.coins)) s.coins = 200;
+  if (!s.items || typeof s.items !== 'object') s.items = {};
+  if (!s.chars || typeof s.chars !== 'object') s.chars = {};
+  for (const c of CHARS) {
+    const e = s.chars[c.id] || {};
+    s.chars[c.id] = { lv: Math.max(1, Math.min(MAX_LV, e.lv | 0 || 1)), xp: Math.max(0, e.xp | 0) };
+  }
+  return s;
+}
+let SAVE = loadSave();
+function saveGame() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(SAVE)); } catch (e) {} }
 
 // AI 난이도: N=검토하는 계획 수, angSd/powSd=조준 오차, riskW=위험 회피 정도
 const LEVELS = {
@@ -277,6 +392,246 @@ const MAPS = {
   sea:   { name: '🏝️ 바다와 섬',  desc: '육지와 바다가 섞여 있어요. 바다에 빠지면 실패!' },
   mount: { name: '⛰️ 산과 호수',  desc: '산은 막혀서 지나갈 수 없고, 호수에 빠지면 실패!' },
 };
+
+/* =====================================================================
+   캐릭터 그림 (8종 × 3단계) — 코드로 그린 임시 그림. 나중에 직접 그린 그림으로 바꾸기 쉽게
+   ART[캐릭터id][단계-1] = { svg: '...', face: [cx, cy, r] }   (face = 게임 판 동그라미에 들어갈 얼굴 영역)
+   ===================================================================== */
+const ART = (() => {
+  const O = 'stroke="#3b2a1a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+  const D = '#3b2a1a';
+  const eyes = (x1, x2, y, r = 5.5) =>
+    `<circle cx="${x1}" cy="${y}" r="${r}" fill="${D}"/><circle cx="${x2}" cy="${y}" r="${r}" fill="${D}"/>` +
+    `<circle cx="${x1 + r * .35}" cy="${y - r * .4}" r="${r * .4}" fill="#fff"/><circle cx="${x2 + r * .35}" cy="${y - r * .4}" r="${r * .4}" fill="#fff"/>`;
+  const happy = (x1, x2, y, w = 5) =>
+    `<path d="M${x1 - w} ${y} q${w} -${w} ${w * 2} 0 M${x2 - w} ${y} q${w} -${w} ${w * 2} 0" stroke="${D}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+  const fierce = (x1, x2, y) =>
+    `<ellipse cx="${x1}" cy="${y}" rx="4.5" ry="3.6" fill="${D}"/><ellipse cx="${x2}" cy="${y}" rx="4.5" ry="3.6" fill="${D}"/>` +
+    `<path d="M${x1 - 7} ${y - 8} L${x1 + 5} ${y - 4} M${x2 + 7} ${y - 8} L${x2 - 5} ${y - 4}" stroke="${D}" stroke-width="3.5" stroke-linecap="round"/>`;
+  const cheeks = (x1, x2, y, o = .55) =>
+    `<ellipse cx="${x1}" cy="${y}" rx="5" ry="3" fill="#ff8a8a" opacity="${o}"/><ellipse cx="${x2}" cy="${y}" rx="5" ry="3" fill="#ff8a8a" opacity="${o}"/>`;
+  const sparkle = (x, y, s = 6, c = '#ffe066') =>
+    `<path d="M${x} ${y - s} L${x + s * .3} ${y - s * .3} L${x + s} ${y} L${x + s * .3} ${y + s * .3} L${x} ${y + s} L${x - s * .3} ${y + s * .3} L${x - s} ${y} L${x - s * .3} ${y - s * .3} Z" fill="${c}"/>`;
+  const crown = (x, y, s = 1) =>
+    `<path d="M${x - 14 * s} ${y} L${x - 16 * s} ${y - 14 * s} L${x - 7 * s} ${y - 6 * s} L${x} ${y - 17 * s} L${x + 7 * s} ${y - 6 * s} L${x + 16 * s} ${y - 14 * s} L${x + 14 * s} ${y} Z" fill="#ffd23f" ${O}/>` +
+    `<circle cx="${x}" cy="${y - 5 * s}" r="${2.6 * s}" fill="#e63946"/>`;
+  const W = s => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">${s}</svg>`;
+
+  /* ---------------- 토끼 ---------------- */
+  const rabbitEars = (y, ry) =>
+    `<g ${O}><ellipse cx="47" cy="${y}" rx="8" ry="${ry}" fill="#fbf6f8" transform="rotate(-10 47 ${y})"/><ellipse cx="73" cy="${y}" rx="8" ry="${ry}" fill="#fbf6f8" transform="rotate(10 73 ${y})"/></g>` +
+    `<ellipse cx="47" cy="${y + 2}" rx="3.6" ry="${ry - 7}" fill="#ffb3c8" transform="rotate(-10 47 ${y})"/><ellipse cx="73" cy="${y + 2}" rx="3.6" ry="${ry - 7}" fill="#ffb3c8" transform="rotate(10 73 ${y})"/>`;
+  const rabbitFace = (cy, r, er) =>
+    `<circle cx="60" cy="${cy}" r="${r}" fill="#fbf6f8" ${O}/>` + eyes(50, 70, cy - 2, er) +
+    `<path d="M57 ${cy + 7} L63 ${cy + 7} L60 ${cy + 10} Z" fill="#ff7aa2"/>` +
+    `<path d="M54 ${cy + 13} q3 3 6 0 q3 3 6 0" stroke="${D}" stroke-width="3" fill="none" stroke-linecap="round"/>` + cheeks(43, 77, cy + 8);
+  const rabbitBody = `<g ${O}><circle cx="86" cy="96" r="8" fill="#fff"/><ellipse cx="60" cy="90" rx="24" ry="20" fill="#fbf6f8"/>` +
+    `<ellipse cx="46" cy="108" rx="9" ry="5" fill="#fbf6f8"/><ellipse cx="74" cy="108" rx="9" ry="5" fill="#fbf6f8"/></g>`;
+  const rabbit = [
+    { svg: W(rabbitEars(30, 22) + rabbitFace(70, 28, 6)), face: [60, 66, 32] },
+    { svg: W(rabbitEars(22, 20) + rabbitBody + rabbitFace(54, 22, 4.8)), face: [60, 50, 27] },
+    { svg: W(`<path d="M88 8 A34 34 0 1 0 116 54 A26 26 0 1 1 88 8 Z" fill="#ffe680" opacity=".9"/>` + sparkle(18, 20, 5) + sparkle(104, 70, 4) +
+        rabbitEars(22, 20) + rabbitBody +
+        `<g ${O}><rect x="80" y="66" width="7" height="34" rx="3" fill="#c98b4a" transform="rotate(30 84 83)"/><rect x="82" y="56" width="22" height="13" rx="5" fill="#a8693a" transform="rotate(30 93 62)"/></g>` +
+        rabbitFace(54, 22, 4.8)), face: [60, 50, 27] },
+  ];
+
+  /* ---------------- 호랑이 ---------------- */
+  const tigerHead = (cy, r, fierceEyes, col = '#f39a2b') =>
+    `<g ${O}><circle cx="${60 - r * .78}" cy="${cy - r * .78}" r="${r * .32}" fill="${col}"/><circle cx="${60 + r * .78}" cy="${cy - r * .78}" r="${r * .32}" fill="${col}"/>` +
+    `<circle cx="60" cy="${cy}" r="${r}" fill="${col}"/><ellipse cx="60" cy="${cy + r * .42}" rx="${r * .55}" ry="${r * .36}" fill="#fff8ee"/></g>` +
+    `<circle cx="${60 - r * .78}" cy="${cy - r * .78}" r="${r * .15}" fill="#fff0d9"/><circle cx="${60 + r * .78}" cy="${cy - r * .78}" r="${r * .15}" fill="#fff0d9"/>` +
+    `<path d="M60 ${cy - r * .95} v${r * .3} M${60 - r * .3} ${cy - r * .9} v${r * .22} M${60 + r * .3} ${cy - r * .9} v${r * .22} M${60 - r * .98} ${cy} h${r * .3} M${60 - r * .95} ${cy + r * .2} h${r * .25} M${60 + r * .98} ${cy} h-${r * .3} M${60 + r * .95} ${cy + r * .2} h-${r * .25}" stroke="${D}" stroke-width="4" stroke-linecap="round"/>` +
+    (fierceEyes ? fierce(60 - r * .36, 60 + r * .36, cy - r * .08) : eyes(60 - r * .36, 60 + r * .36, cy - r * .08, r * .2)) +
+    `<ellipse cx="60" cy="${cy + r * .3}" rx="${r * .14}" ry="${r * .1}" fill="${D}"/>` +
+    `<path d="M${60 - r * .18} ${cy + r * .5} q${r * .18} ${r * .14} ${r * .18} 0 q0 ${r * .14} ${r * .18} 0" stroke="${D}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const tigerBody = (col = '#f39a2b') => `<g ${O}><path d="M80 100 C 104 104, 108 80, 96 70" fill="none" stroke-width="9" stroke="${D}"/>` +
+    `<path d="M80 100 C 104 104, 108 80, 96 70" fill="none" stroke-width="5" stroke="${col}"/>` +
+    `<ellipse cx="60" cy="90" rx="26" ry="21" fill="${col}"/><ellipse cx="60" cy="94" rx="13" ry="15" fill="#fff8ee"/>` +
+    `<ellipse cx="45" cy="108" rx="9" ry="6" fill="${col}"/><ellipse cx="75" cy="108" rx="9" ry="6" fill="${col}"/></g>` +
+    `<path d="M36 84 h7 M35 92 h6 M84 84 h-7 M85 92 h-6" stroke="${D}" stroke-width="3.5" stroke-linecap="round"/>`;
+  const tiger = [
+    { svg: W(tigerHead(66, 30, false)), face: [60, 64, 32] },
+    { svg: W(tigerBody() + tigerHead(50, 24, true)), face: [60, 48, 28] },
+    { svg: W(`<path d="M0 84 L30 30 L46 52 L66 18 L120 84 Z" fill="#9fb2c4"/><path d="M30 30 L22 44 L30 40 L36 46 Z M66 18 L56 34 L66 30 L74 38 Z" fill="#fff"/>` +
+        tigerBody('#ef7f1a') + tigerHead(50, 25, true, '#ef7f1a') + sparkle(14, 96, 5, '#fff') + sparkle(108, 98, 4, '#fff')), face: [60, 48, 28] },
+  ];
+
+  /* ---------------- 여우 ---------------- */
+  const fox = [
+    { svg: W(`<g ${O}><path d="M84 96 C 104 96, 110 80, 104 72 C 96 82, 88 84, 80 86 Z" fill="#f28c38"/>` +
+        `<path d="M104 72 C 108 78, 106 86, 100 90 C 98 84, 100 78, 104 72 Z" fill="#fff"/>` +
+        `<path d="M34 50 L28 16 L56 36 Z" fill="#f28c38"/><path d="M86 50 L92 16 L64 36 Z" fill="#f28c38"/>` +
+        `<circle cx="60" cy="64" r="32" fill="#f28c38"/>` +
+        `<path d="M30 70 Q44 64 60 76 Q76 64 90 70 Q86 96 60 97 Q34 96 30 70 Z" fill="#fffaf2"/></g>` +
+        `<path d="M35 44 L32 24 L48 36 Z M85 44 L88 24 L72 36 Z" fill="#ffd7b5"/>` + eyes(47, 73, 60, 6.5) +
+        `<ellipse cx="60" cy="76" rx="5" ry="3.6" fill="${D}"/>` + cheeks(38, 82, 72)), face: [60, 60, 34] },
+    { svg: W(`<g ${O}><path d="M74 100 C 110 104, 118 66, 100 50 C 100 72, 92 84, 72 86 Z" fill="#f28c38"/>` +
+        `<path d="M100 50 C 112 58, 112 72, 106 80 C 100 72, 100 60, 100 50 Z" fill="#fff"/>` +
+        `<ellipse cx="58" cy="86" rx="24" ry="22" fill="#f28c38"/>` +
+        `<path d="M46 72 Q58 66 70 72 Q70 100 58 104 Q46 100 46 72 Z" fill="#fffaf2"/>` +
+        `<path d="M38 36 L32 4 L56 24 Z" fill="#f28c38"/><path d="M78 36 L84 4 L60 24 Z" fill="#f28c38"/>` +
+        `<path d="M34 40 C 34 20, 82 20, 82 40 C 82 52, 70 66, 58 68 C 46 66, 34 52, 34 40 Z" fill="#f28c38"/>` +
+        `<path d="M40 48 Q50 46 58 56 Q66 46 76 48 Q70 64 58 68 Q46 64 40 48 Z" fill="#fffaf2"/></g>` +
+        `<path d="M39 30 L36 12 L50 24 Z M77 30 L80 12 L66 24 Z" fill="#ffd7b5"/>` + happy(49, 67, 40) +
+        `<ellipse cx="58" cy="58" rx="4" ry="3" fill="${D}"/>`), face: [58, 40, 28] },
+    { svg: W((() => {
+        let tails = '';
+        for (let k = 0; k < 9; k++) {
+          const a = -72 + k * 18;
+          tails += `<g transform="rotate(${a} 60 86)"><path d="M60 86 C 48 62, 50 40, 60 26 C 70 40, 72 62, 60 86 Z" fill="#ffe7c2" stroke="${D}" stroke-width="3.5" stroke-linejoin="round"/>` +
+            `<path d="M60 44 C 55 38, 56 31, 60 26 C 64 31, 65 38, 60 44 Z" fill="#ff9b5e"/></g>`;
+        }
+        return tails;
+      })() +
+        `<g ${O}><ellipse cx="60" cy="90" rx="22" ry="20" fill="#fff4e0"/>` +
+        `<path d="M49 78 Q60 72 71 78 Q71 104 60 107 Q49 104 49 78 Z" fill="#fff"/>` +
+        `<path d="M41 46 L35 14 L58 32 Z" fill="#fff4e0"/><path d="M79 46 L85 14 L62 32 Z" fill="#fff4e0"/>` +
+        `<path d="M37 48 C 37 28, 83 28, 83 48 C 83 60, 72 72, 60 74 C 48 72, 37 60, 37 48 Z" fill="#fff4e0"/>` +
+        `<path d="M43 56 Q52 54 60 63 Q68 54 77 56 Q71 70 60 74 Q49 70 43 56 Z" fill="#fff"/></g>` +
+        `<path d="M42 40 L39 22 L52 32 Z M78 40 L81 22 L68 32 Z" fill="#ffb3a1"/>` +
+        `<path d="M60 34 q-4 6 0 10 q4 -4 0 -10 z" fill="#e63946"/>` + happy(51, 69, 50, 6) +
+        `<path d="M44 51 l-4 2 M76 51 l4 2" stroke="#e63946" stroke-width="2.5" stroke-linecap="round"/>` +
+        `<ellipse cx="60" cy="65" rx="4" ry="3" fill="${D}"/>` +
+        `<path d="M14 40 q-6 -10 2 -18 q0 8 6 10 q2 6 -8 8 z" fill="#6ec6ff"/><path d="M104 30 q-6 -10 2 -18 q0 8 6 10 q2 6 -8 8 z" fill="#6ec6ff"/>`),
+      face: [60, 50, 28] },
+  ];
+
+  /* ---------------- 유니콘 ---------------- */
+  const horn = (x, y, h) => `<path d="M${x - 5} ${y} L${x} ${y - h} L${x + 5} ${y} Z" fill="#ffd23f" ${O}/>` +
+    `<path d="M${x - 3} ${y - h * .3} L${x + 3} ${y - h * .4} M${x - 2} ${y - h * .6} L${x + 2} ${y - h * .68}" stroke="${D}" stroke-width="2"/>`;
+  const uniHead = (cy, r, hornH, maneCols) =>
+    `<g ${O}><path d="M${60 - r * .75} ${cy - r * .55} L${60 - r * .6} ${cy - r * 1.2} L${60 - r * .25} ${cy - r * .8} Z" fill="#fffafc"/>` +
+    `<path d="M${60 + r * .75} ${cy - r * .55} L${60 + r * .6} ${cy - r * 1.2} L${60 + r * .25} ${cy - r * .8} Z" fill="#fffafc"/>` +
+    maneCols.map((c, k) => `<ellipse cx="${60 + r * (0.95 + k * .12)}" cy="${cy + r * (-0.2 + k * .45)}" rx="${r * .3}" ry="${r * .42}" fill="${c}"/>`).join('') +
+    `<circle cx="60" cy="${cy}" r="${r}" fill="#fffafc"/><ellipse cx="60" cy="${cy + r * .55}" rx="${r * .6}" ry="${r * .4}" fill="#ffe0ec"/>` +
+    `<path d="M${60 - r * .5} ${cy - r * .85} q${r * .5} -${r * .35} ${r} 0 q-${r * .2} ${r * .3} -${r * .5} ${r * .2} q-${r * .3} ${r * .1} -${r * .5} -${r * .2} z" fill="${maneCols[0]}"/></g>` +
+    horn(60, cy - r * .85, hornH) + eyes(60 - r * .36, 60 + r * .36, cy - r * .05, r * .2) +
+    `<circle cx="${60 - r * .2}" cy="${cy + r * .55}" r="${r * .07}" fill="${D}"/><circle cx="${60 + r * .2}" cy="${cy + r * .55}" r="${r * .07}" fill="${D}"/>` + cheeks(60 - r * .65, 60 + r * .65, cy + r * .3, .45);
+  const uniBody = `<g ${O}><ellipse cx="60" cy="92" rx="26" ry="19" fill="#fffafc"/>` +
+    `<rect x="40" y="96" width="9" height="16" rx="4" fill="#fffafc"/><rect x="71" y="96" width="9" height="16" rx="4" fill="#fffafc"/>` +
+    `<path d="M84 86 C 100 84, 104 100, 96 110 C 94 100, 90 96, 84 96 Z" fill="#b98cf0"/></g>`;
+  const wing = (dir) => `<path d="M${60 + dir * 18} 86 C ${60 + dir * 40} 60, ${60 + dir * 56} 62, ${60 + dir * 58} 74 C ${60 + dir * 50} 76, ${60 + dir * 52} 84, ${60 + dir * 44} 88 C ${60 + dir * 40} 94, ${60 + dir * 30} 96, ${60 + dir * 18} 96 Z" fill="#fff" ${O}/>`;
+  const unicorn = [
+    { svg: W(uniHead(68, 28, 10, ['#c9a7f5', '#f7a8d0'])), face: [60, 64, 32] },
+    { svg: W(uniBody + uniHead(50, 23, 20, ['#b98cf0', '#f78fc4', '#8fd3ff'])), face: [60, 46, 28] },
+    { svg: W(`<path d="M6 92 A54 54 0 0 1 114 92" fill="none" stroke="#ff6b6b" stroke-width="5" opacity=".8"/><path d="M14 92 A46 46 0 0 1 106 92" fill="none" stroke="#ffd23f" stroke-width="5" opacity=".8"/><path d="M22 92 A38 38 0 0 1 98 92" fill="none" stroke="#6bd5ff" stroke-width="5" opacity=".8"/>` +
+        wing(-1) + wing(1) + uniBody + uniHead(50, 23, 24, ['#b98cf0', '#f78fc4', '#8fd3ff']) + sparkle(16, 30, 5) + sparkle(104, 24, 6)), face: [60, 46, 28] },
+  ];
+
+  /* ---------------- 판다 ---------------- */
+  const pandaHead = (cy, r, eyeStyle) =>
+    `<g ${O}><circle cx="${60 - r * .78}" cy="${cy - r * .75}" r="${r * .34}" fill="#2d2d2d"/><circle cx="${60 + r * .78}" cy="${cy - r * .75}" r="${r * .34}" fill="#2d2d2d"/>` +
+    `<circle cx="60" cy="${cy}" r="${r}" fill="#fff"/></g>` +
+    `<ellipse cx="${60 - r * .38}" cy="${cy}" rx="${r * .24}" ry="${r * .3}" fill="#2d2d2d" transform="rotate(25 ${60 - r * .38} ${cy})"/>` +
+    `<ellipse cx="${60 + r * .38}" cy="${cy}" rx="${r * .24}" ry="${r * .3}" fill="#2d2d2d" transform="rotate(-25 ${60 + r * .38} ${cy})"/>` +
+    (eyeStyle === 'big' ? `<circle cx="${60 - r * .36}" cy="${cy - r * .02}" r="${r * .1}" fill="#fff"/><circle cx="${60 + r * .36}" cy="${cy - r * .02}" r="${r * .1}" fill="#fff"/>`
+      : `<path d="M${60 - r * .48} ${cy} q${r * .12} -${r * .12} ${r * .24} 0 M${60 + r * .24} ${cy} q${r * .12} -${r * .12} ${r * .24} 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`) +
+    `<ellipse cx="60" cy="${cy + r * .32}" rx="${r * .14}" ry="${r * .1}" fill="#2d2d2d"/>` +
+    `<path d="M${60 - r * .16} ${cy + r * .5} q${r * .16} ${r * .12} ${r * .32} 0" stroke="#2d2d2d" stroke-width="3" fill="none" stroke-linecap="round"/>` + cheeks(60 - r * .62, 60 + r * .62, cy + r * .35, .5);
+  const pandaBody = `<g ${O}><ellipse cx="60" cy="92" rx="27" ry="20" fill="#fff"/>` +
+    `<path d="M34 84 q-6 14 8 20 q6 -8 4 -18 z M86 84 q6 14 -8 20 q-6 -8 -4 -18 z" fill="#2d2d2d"/>` +
+    `<ellipse cx="45" cy="109" rx="9" ry="6" fill="#2d2d2d"/><ellipse cx="75" cy="109" rx="9" ry="6" fill="#2d2d2d"/></g>`;
+  const bamboo = (x, y1, y2) => `<rect x="${x - 3.5}" y="${y1}" width="7" height="${y2 - y1}" rx="3" fill="#6cc04a" ${O}/>` +
+    `<path d="M${x - 3.5} ${(y1 * 2 + y2) / 3} h7 M${x - 3.5} ${(y1 + y2 * 2) / 3} h7" stroke="${D}" stroke-width="2.5"/>` +
+    `<path d="M${x + 3} ${y1 + 8} q10 -6 14 -2 q-8 4 -14 2 z" fill="#8bd86a" ${O}/>`;
+  const panda = [
+    { svg: W(pandaHead(66, 30, 'big')), face: [60, 62, 32] },
+    { svg: W(bamboo(88, 62, 110) + pandaBody + pandaHead(52, 24, 'happy')), face: [60, 48, 28] },
+    { svg: W(`<g transform="rotate(-35 60 80)">${bamboo(60, 16, 118)}</g>` + pandaBody + pandaHead(52, 25, 'happy') +
+        `<path d="M36 40 Q60 30 84 40 L84 46 Q60 36 36 46 Z" fill="#e63946" ${O}/><path d="M84 42 l16 -6 l-4 10 l8 6 l-18 0 z" fill="#e63946" ${O}/>` + sparkle(18, 22, 5)), face: [60, 48, 28] },
+  ];
+
+  /* ---------------- 곰 ---------------- */
+  const bearHead = (cy, r, col, muz, fierceEyes) =>
+    `<g ${O}><circle cx="${60 - r * .78}" cy="${cy - r * .75}" r="${r * .34}" fill="${col}"/><circle cx="${60 + r * .78}" cy="${cy - r * .75}" r="${r * .34}" fill="${col}"/>` +
+    `<circle cx="60" cy="${cy}" r="${r}" fill="${col}"/><ellipse cx="60" cy="${cy + r * .38}" rx="${r * .48}" ry="${r * .34}" fill="${muz}"/></g>` +
+    `<circle cx="${60 - r * .78}" cy="${cy - r * .75}" r="${r * .16}" fill="${muz}"/><circle cx="${60 + r * .78}" cy="${cy - r * .75}" r="${r * .16}" fill="${muz}"/>` +
+    (fierceEyes ? fierce(60 - r * .36, 60 + r * .36, cy - r * .1) : eyes(60 - r * .36, 60 + r * .36, cy - r * .08, r * .2)) +
+    `<ellipse cx="60" cy="${cy + r * .26}" rx="${r * .16}" ry="${r * .11}" fill="${D}"/>` +
+    `<path d="M${60 - r * .16} ${cy + r * .5} q${r * .16} ${r * .12} ${r * .32} 0" stroke="${D}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const bearBody = (col, belly) => `<g ${O}><ellipse cx="60" cy="92" rx="28" ry="20" fill="${col}"/><ellipse cx="60" cy="95" rx="15" ry="13" fill="${belly}"/>` +
+    `<ellipse cx="44" cy="109" rx="10" ry="6" fill="${col}"/><ellipse cx="76" cy="109" rx="10" ry="6" fill="${col}"/></g>`;
+  const bear = [
+    { svg: W(bearHead(66, 30, '#a0622f', '#e8c39e', false) + cheeks(38, 82, 74)), face: [60, 62, 32] },
+    { svg: W(`<g ${O}><ellipse cx="92" cy="98" rx="11" ry="10" fill="#f2b632"/><rect x="83" y="86" width="18" height="6" rx="3" fill="#d18f1e"/></g>` +
+        bearBody('#a0622f', '#e8c39e') + bearHead(52, 25, '#a0622f', '#e8c39e', false)), face: [60, 48, 28] },
+    { svg: W(`<path d="M34 72 L18 112 L102 112 L86 72 Z" fill="#c1272d" ${O}/>` + bearBody('#5a4a42', '#5a4a42') +
+        `<path d="M44 82 Q60 96 76 82 Q60 90 44 82 Z" fill="#fff" ${O}/>` + bearHead(52, 25, '#5a4a42', '#d9b48c', false) + `<path d="M42 37 L54 41 M78 37 L66 41" stroke="${D}" stroke-width="3.5" stroke-linecap="round"/>` +
+        `<path d="M60 22 l3 7 l7 0 l-5.5 4.5 l2 7 l-6.5 -4 l-6.5 4 l2 -7 l-5.5 -4.5 l7 0 z" fill="#ffd23f" ${O}/>`), face: [60, 48, 28] },
+  ];
+
+  /* ---------------- 펭귄 ---------------- */
+  const peng = (cy, h, crownOn) =>
+    `<g ${O}><ellipse cx="44" cy="112" rx="9" ry="5" fill="#ff9f1c"/><ellipse cx="76" cy="112" rx="9" ry="5" fill="#ff9f1c"/>` +
+    `<path d="M33 ${cy + 4} q-14 22 -6 34 q8 -6 10 -20 z" fill="#263544"/><path d="M87 ${cy + 4} q14 22 6 34 q-8 -6 -10 -20 z" fill="#263544"/>` +
+    `<ellipse cx="60" cy="${cy + 8}" rx="28" ry="${h}" fill="#263544"/>` +
+    `<path d="M40 ${cy - 6} Q42 ${cy - 22} 52 ${cy - 22} Q60 ${cy - 14} 68 ${cy - 22} Q78 ${cy - 22} 80 ${cy - 6} Q86 ${cy + h - 2} 60 ${cy + h + 6} Q34 ${cy + h - 2} 40 ${cy - 6} Z" fill="#fff"/></g>` +
+    (crownOn ? `<ellipse cx="42" cy="${cy - 6}" rx="6" ry="9" fill="#ffc83d"/><ellipse cx="78" cy="${cy - 6}" rx="6" ry="9" fill="#ffc83d"/>` +
+      `<path d="M48 ${cy + 8} Q60 ${cy + 16} 72 ${cy + 8} Q60 ${cy + 24} 48 ${cy + 8} Z" fill="#ffe08a"/>` : '') +
+    eyes(51, 69, cy - 10, 4.5) +
+    `<path d="M54 ${cy - 2} L66 ${cy - 2} L60 ${cy + 6} Z" fill="#ff9f1c" ${O}/>` + cheeks(44, 76, cy - 1, .5);
+  const penguin = [
+    { svg: W(`<g ${O}><ellipse cx="46" cy="104" rx="8" ry="5" fill="#ff9f1c"/><ellipse cx="74" cy="104" rx="8" ry="5" fill="#ff9f1c"/>` +
+        `<circle cx="60" cy="66" r="34" fill="#b9c2cc"/><path d="M28 56 Q30 30 60 30 Q90 30 92 56 Q78 46 60 50 Q42 46 28 56 Z" fill="#263544"/>` +
+        `<ellipse cx="60" cy="62" rx="22" ry="17" fill="#fff"/></g>` + eyes(51, 69, 60, 5.5) +
+        `<path d="M55 68 L65 68 L60 75 Z" fill="#ff9f1c" ${O}/>` + cheeks(42, 78, 68)), face: [60, 58, 32] },
+    { svg: W(peng(58, 38, false)), face: [60, 48, 26] },
+    { svg: W(peng(60, 40, true) + crown(60, 22, 1) + sparkle(18, 30, 5) + sparkle(104, 40, 4)), face: [60, 46, 28] },
+  ];
+
+  /* ---------------- 병아리 ---------------- */
+  const chick = [
+    { svg: W(`<g ${O}><path d="M57 30 q0 -12 9 -9 q-3 5 -5 10" fill="#ffd93b"/><circle cx="60" cy="58" r="30" fill="#ffd93b"/>` +
+        `<path d="M27 70 L35 61 L43 71 L51 61 L60 71 L69 61 L77 71 L85 61 L93 70 Q95 102 60 103 Q25 102 27 70 Z" fill="#fffaf0"/>` +
+        `<path d="M53 56 L67 56 L60 65 Z" fill="#ff9f1c"/></g>` + eyes(48, 72, 47) + cheeks(41, 79, 58)), face: [60, 54, 32] },
+    { svg: W(`<g ${O}><path d="M50 94 L48 108 M48 108 L42 110 M48 108 L52 111 M70 94 L72 108 M72 108 L66 111 M72 108 L78 110" fill="none" stroke="#e8892a"/>` +
+        `<ellipse cx="60" cy="74" rx="31" ry="26" fill="#fff0a8"/><path d="M50 24 q3 -8 7 -2 q3 -8 7 0 q4 -6 6 2 z" fill="#ff5a5a"/>` +
+        `<circle cx="60" cy="44" r="21" fill="#fff0a8"/><path d="M33 70 q14 -6 22 8 q-12 10 -22 -8 z" fill="#ffe27a"/>` +
+        `<path d="M54 46 L66 46 L60 54 Z" fill="#ff9f1c"/></g>` + eyes(51, 69, 39, 4.5) + cheeks(44, 76, 49, .5)), face: [60, 42, 26] },
+    { svg: W(`<g ${O}><path d="M76 70 C 92 40, 112 38, 114 58 C 104 50, 96 56, 90 74 Z" fill="#2f6b3a"/>` +
+        `<path d="M78 76 C 98 56, 118 62, 114 82 C 106 70, 96 74, 88 84 Z" fill="#e8742c"/>` +
+        `<path d="M76 82 C 94 78, 108 90, 100 102 C 96 92, 88 90, 80 92 Z" fill="#333"/>` +
+        `<path d="M50 96 L48 110 M48 110 L41 112 M48 110 L53 113 M68 96 L70 110 M70 110 L64 113 M70 110 L77 112" fill="none" stroke="#e8892a"/>` +
+        `<ellipse cx="58" cy="76" rx="30" ry="25" fill="#fff"/>` +
+        `<path d="M36 20 q2 -12 9 -4 q3 -12 10 -2 q5 -10 10 0 q6 -6 6 6 q-16 8 -35 0 z" fill="#e63946"/>` +
+        `<path d="M30 46 C 30 28, 64 22, 66 44 C 68 60, 58 70, 50 76 L40 70 C 34 62, 30 56, 30 46 Z" fill="#fff"/>` +
+        `<path d="M30 42 L16 47 L30 52 Z" fill="#ffb02e"/><path d="M30 54 q-4 12 4 14 q6 -2 2 -12 z" fill="#e63946"/>` +
+        `<path d="M48 76 q12 -10 26 0 q-12 14 -26 0 z" fill="#ededed"/></g>` +
+        `<circle cx="42" cy="38" r="4.5" fill="${D}"/><circle cx="43.4" cy="36.6" r="1.6" fill="#fff"/>` +
+        `<path d="M36 31 L48 33" stroke="${D}" stroke-width="3" stroke-linecap="round"/>`), face: [44, 42, 28] },
+  ];
+
+  return { rabbit, tiger, fox, unicorn, panda, bear, penguin, chick };
+})();
+
+// 그림 → 이미지 주소 / 게임 판 동그라미 토큰
+const _uri = {};
+function artURI(id, stage) {
+  const k = id + stage;
+  if (!_uri[k]) _uri[k] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ART[id][stage - 1].svg.replace('<svg ', '<svg width="240" height="240" '));
+  return _uri[k];
+}
+const artImg = (id, stage, cls = '') => `<img ${cls ? `class="${cls}" ` : ''}src="${artURI(id, stage)}" alt="">`;
+const _tok = {};
+function tokenImg(id, stage) {
+  const k = id + stage;
+  if (!_tok[k]) { const im = new Image(); im.src = artURI(id, stage); _tok[k] = im; }
+  return _tok[k];
+}
+// 동그라미 안에 캐릭터 얼굴 그리기 (그림이 아직 안 불러와졌으면 이모지)
+function drawToken(g, p, x, y, r) {
+  const s = stg(p), im = tokenImg(p.ch.id, s), [fx, fy, fr] = ART[p.ch.id][s - 1].face;
+  g.save();
+  g.fillStyle = p.ch.color; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  if (im.complete && im.naturalWidth) {
+    g.clip(); g.drawImage(im, (fx - fr) * 2, (fy - fr) * 2, fr * 4, fr * 4, x - r, y - r, r * 2, r * 2);
+  } else {
+    g.font = `${Math.round(r * 1.35)}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#000'; g.fillText(p.ch.emoji, x, y + r * 0.06);
+  }
+  g.restore();
+}
 
 /* =====================================================================
    지도 생성 (시드 기반 노이즈)
@@ -391,12 +746,16 @@ function inPoly(x, y, pts) {
 // apply=true면 실제로 차지. 빼앗은 상대 땅 칸 수는 claimStolen에 남김.
 let claimStolen = 0, claimList = [];
 let bearId = 0;   // 곰 캐릭터를 가진 플레이어 id (곰 땅은 빼앗을 수 없음)
+// 빼앗을 수 없는 땅: 곰의 땅, 🏰성벽을 쌓은 땅
+const isProtected = id => id === bearId || !!(G && G.players && G.players[id] && G.players[id].wall > 0);
+// 한 번의 출발(시퀀스)이 끝날 때 초기화되는 효과
+function resetSeq(p) { p.fatigue = 1; p.boost = 1; p.scope = false; p.swimBoost = 1; }
 const _mark = new Uint8Array(W * H);
 function claim(pts, me, apply) {
   let minX = W, minY = H, maxX = 0, maxY = 0;
   for (const p of pts) { minX = Math.min(minX, p.x); minY = Math.min(minY, p.y); maxX = Math.max(maxX, p.x); maxY = Math.max(maxY, p.y); }
-  const list = [];
-  const add = i => { if (!_mark[i] && terrain[i] === LAND && owner[i] !== me && (owner[i] === 0 || owner[i] !== bearId)) { _mark[i] = 1; list.push(i); } };
+  const list = [], pr = [false, isProtected(1), isProtected(2)];
+  const add = i => { if (!_mark[i] && terrain[i] === LAND && owner[i] !== me && !pr[owner[i]]) { _mark[i] = 1; list.push(i); } };
   for (let y = Math.max(0, Math.floor(minY)); y <= Math.min(H - 1, Math.floor(maxY)); y++)
     for (let x = Math.max(0, Math.floor(minX)); x <= Math.min(W - 1, Math.floor(maxX)); x++)
       if (inPoly(x + 0.5, y + 0.5, pts)) add(y * W + x);
@@ -445,28 +804,34 @@ function applyCapture(p, q, pts) {
   const wasOn = q.path.length > 0 && owner[idxOf(q.pos.x, q.pos.y)] === p.id;  // 여우가 이미 내 땅 위에 서 있던 경우
   const gain = claim(pts, p.id, true), stolen = claimStolen;
   let bonus = 0;
-  if (has(p, 'panda')) {   // 판다: 차지한 땅 둘레의 빈 땅 1칸 더
-    const ring = [];
-    for (const i of claimList) {
-      const x = i % W, y = (i / W) | 0;
-      for (const [ox, oy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {   // 상하좌우로 1칸
-        const nx = x + ox, ny = y + oy;
-        if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
-        const j = ny * W + nx;
-        if (terrain[j] === LAND && owner[j] === 0) { owner[j] = p.id; ring.push(j); }
+  if (has(p, 'panda') && gain > 0) {   // 판다: 차지한 땅 둘레의 빈 땅을 더 (단계별: 상하좌우 → 대각선 → 2칸)
+    const s = stg(p), NB = s === 1 ? [[1, 0], [-1, 0], [0, 1], [0, -1]] : [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+    let front = claimList;
+    for (let pass = 0; pass < (s === 3 ? 2 : 1); pass++) {
+      const nxt = [];
+      for (const i of front) {
+        const x = i % W, y = (i / W) | 0;
+        for (const [ox, oy] of NB) {
+          const nx = x + ox, ny = y + oy;
+          if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+          const j = ny * W + nx;
+          if (terrain[j] === LAND && owner[j] === 0) { owner[j] = p.id; nxt.push(j); }
+        }
       }
+      bonus += nxt.length; front = nxt;
     }
-    bonus = ring.length;
   }
   const freed = stolen ? pruneSmall(q.id) : 0;
   let died = false, moved = false;
   // 경로 중간에 있던 상대 돌의 자리를 차지하면 → 상대 돌은 죽음
-  if (q.path.length && !wasOn && owner[idxOf(q.pos.x, q.pos.y)] === p.id) { died = true; q.pos = { ...q.start }; q.path = []; q.fatigue = 1; }
+  if (q.path.length && !wasOn && owner[idxOf(q.pos.x, q.pos.y)] === p.id) { died = true; q.pos = { ...q.start }; q.path = []; resetSeq(q); }
   // 상대의 출발점이 더 이상 상대 땅이 아니면 → 남은 상대 땅의 가장 가까운 곳으로 옮김
   if (owner[idxOf(q.start.x, q.start.y)] !== q.id) {
     const c = nearestOwn(q.id, q.start);
-    if (c) { q.start = { ...c }; q.pos = { ...c }; q.path = []; q.fatigue = 1; moved = true; }
+    if (c) { q.start = { ...c }; q.pos = { ...c }; q.path = []; resetSeq(q); moved = true; }
   }
+  // 차지한 땅 안에 있던 상대 함정은 사라짐
+  if (G && G.traps) G.traps = G.traps.filter(t => t.owner === p.id || t.type === 'shark' || owner[idxOf(t.x, t.y)] !== p.id);
   return { gain, stolen, freed, died, moved, bonus };
 }
 
@@ -492,10 +857,10 @@ function aiDecide(p) {
     return terrain[i] === LAND && (owner[i] === 0 || (trick && owner[i] === opp));
   };
   const go = (from, a, d) => simFor(p, from, a, d);
-  const R = k => reachK(p.ch, k);                     // k번째 이동의 기본 최대 거리
+  const R = k => reachAt(p, k, 1);                     // k번째 이동의 기본 최대 거리 (성장·개인기 반영)
   const fat0 = p.fatigue || 1;                        // 호랑이 피로도
-  const tired = (f, r) => f * (r.crossed ? TIGER_TIRE : 1);
-  const powSd = L.powSd * (POWER_PERIOD / p.ch.period) * (has(p, 'chick') ? 0.5 : 1);  // 막대가 빠르면 오차↑, 병아리는 길잡이 눈
+  const tired = (f, r) => f * (r.crossed ? tireOf(p) : 1);
+  const powSd = L.powSd * (POWER_PERIOD / p.st.period) * (has(p, 'chick') ? 0.5 : 1);  // 막대가 빠르면 오차↑, 병아리는 길잡이 눈
   const errR = (d, Rk) => d * L.angSd * Math.PI / 180 + powSd * Rk;
   const hazard = (pt, r) => {               // 착지 지점 주변의 위험(물/상대 땅) 비율
     r = clamp(r * 1.3, 0.8, 6);
@@ -564,7 +929,7 @@ function aiDecide(p) {
     return finish({ angle: best.a, power: best.d / (R(0) * fat0) });
   }
   if (k < MM - 1) {        // 아직 한 번 더 들렀다 올 여유가 있음
-    const S = p.start, q = p.pos, Rk = R(k) * fat0;
+    const S = p.start, q = p.pos, Rk = reachOf(p);
     let best = null;
     const h0 = findHome(q, Rk);
     if (h0) best = { sc: val([S, ...p.path, h0]), t: h0 };
@@ -579,7 +944,7 @@ function aiDecide(p) {
     }
     target = best ? best.t : null;
   } else {
-    target = findHome(p.pos, R(k) * fat0);
+    target = findHome(p.pos, reachOf(p));
   }
   if (!target) {  // 어쩔 수 없으면 가장 가까운 내 땅으로
     let bd = 1e9;
@@ -589,7 +954,7 @@ function aiDecide(p) {
     }
   }
   const dx = target.x - p.pos.x, dy = target.y - p.pos.y;
-  return finish({ angle: Math.atan2(dy, dx), power: Math.min(1, Math.hypot(dx, dy) / (R(k) * fat0)) });
+  return finish({ angle: Math.atan2(dy, dx), power: Math.min(1, Math.hypot(dx, dy) / reachOf(p)) });
 
   function finish(shot) { // 난이도에 따른 조준 오차 추가
     return { angle: shot.angle + gauss() * L.angSd * Math.PI / 180, power: clamp(shot.power + gauss() * powSd, 0.02, 1) };
@@ -611,14 +976,18 @@ function newGame(cfg) {
   }
   const myChar = CHARS.find(c => c.id === cfg.char);
   const others = CHARS.filter(c => c.id !== cfg.char);
-  const aiChar = others[(rnd() * others.length) | 0];
-  const mk = (id, ch, isAI) => {
-    const b = BASES[id];
-    return { id, ch, isAI, pos: { ...b }, start: { ...b }, path: [], movesLeft: MOVES_TOTAL,
-      angle: Math.atan2(H / 2 - b.y, W / 2 - b.x), owned: 0, fatigue: 1, tricks: ch.id === 'fox' ? FOX_TRICKS : 0 };
+  const aiChar = cfg.aiChar ? CHARS.find(c => c.id === cfg.aiChar) : others[(rnd() * others.length) | 0];
+  const mk = (id, ch, isAI, lv) => {
+    const b = BASES[id], st = statsFor(ch, lv);
+    return { id, ch, st, isAI, pos: { ...b }, start: { ...b }, path: [], movesLeft: MOVES_TOTAL,
+      angle: Math.atan2(H / 2 - b.y, W / 2 - b.x), owned: 0, fatigue: 1, tricks: ch.id === 'fox' ? foxTricks(st) : 0,
+      boost: 1, swimBoost: 1, scope: false, shield: 0, wall: 0, wind: false, radar: false, inv: [] };
   };
-  G = { cfg, level: cfg.level, players: [null, mk(1, myChar, false), mk(2, aiChar, true)],
-    current: 1, phase: 'aim', power: 0, anim: null, fx: [], flash: null, over: false };
+  const me = mk(1, myChar, false, SAVE.chars[myChar.id].lv), ai = mk(2, aiChar, true, AI_LV[cfg.level]);
+  ai.inv = [...AI_ITEMS[cfg.level]];
+  G = { cfg: { ...cfg, aiChar: aiChar.id }, level: cfg.level, players: [null, me, ai],
+    current: 1, phase: 'aim', power: 0, anim: null, fx: [], flash: null, over: false,
+    traps: [], hist: [], usedItem: false, placing: null, hover: null, rewarded: false };
   bearId = G.players.findIndex(q => q && q.ch.id === 'bear'); if (bearId < 0) bearId = 0;
   renderTerrain();
   renderOwner();
@@ -629,29 +998,67 @@ function newGame(cfg) {
   toast('나의 차례! 방향을 정하고 힘을 조절하세요');
 }
 
+// 이동 경로 계산 + 상대가 숨긴 함정(덫·상어)에 걸리는지 검사
+function travel(p, from, ang, dist) {
+  const r = simFor(p, from, ang, dist);
+  const foes = G.traps.filter(t => t.owner !== p.id && t.type !== 'mine' && !(t.type === 'shark' && has(p, 'penguin') && stg(p) >= 3));
+  if (!foes.length) return r;
+  const n = Math.max(1, Math.ceil(Math.hypot(r.x - from.x, r.y - from.y) / 0.25));
+  for (let s = 1; s <= n; s++) {
+    const x = from.x + (r.x - from.x) * s / n, y = from.y + (r.y - from.y) * s / n;
+    for (const t of foes) {
+      const d = Math.hypot(t.x - x, t.y - y);
+      if ((t.type === 'snare' && d <= 1.4) || (t.type === 'shark' && d <= 4 && terrain[idxOf(x, y)] === WATER))
+        return { x, y, blocked: null, crossed: r.crossed, trap: t };
+    }
+  }
+  return r;
+}
+
 function launch(p, angle, power) {
   SFX.chargeStop(); SFX.play('launch', 0, power);
-  const r = simFor(p, p.pos, angle, power * reachOf(p));
+  if (p.wind) {   // 🌪️ 돌풍: 방향이 휨
+    p.wind = false;
+    const dev = (12 + rnd() * 10) * (rnd() < 0.5 ? -1 : 1);
+    angle += dev * Math.PI / 180;
+    SFX.play('wind'); toast(`🌪️ 돌풍! ${p.isAI ? '컴퓨터의 ' : ''}방향이 ${Math.round(Math.abs(dev))}° 휘었어요`);
+  }
+  const r = travel(p, p.pos, angle, power * reachOf(p));
+  p.swimBoost = 1;
   const dist = Math.hypot(r.x - p.pos.x, r.y - p.pos.y);
   G.phase = 'moving';
-  G.anim = { p, from: { ...p.pos }, to: { x: r.x, y: r.y }, t0: performance.now(), dur: 260 + dist * 24, blocked: r.blocked, crossed: r.crossed, angle };
-  setPhaseUI();
+  G.anim = { p, from: { ...p.pos }, to: { x: r.x, y: r.y }, t0: performance.now(), dur: 260 + dist * 24, blocked: r.blocked, crossed: r.crossed, trap: r.trap, angle };
+  setPhaseUI(); updateHud();
 }
 
 function resolveMove(p, info) {
   p.movesLeft--;
   const i = idxOf(p.pos.x, p.pos.y), opp = 3 - p.id, who = p.isAI ? '컴퓨터' : '';
   const ga = who ? who + '가 ' : '', wo = who ? who + ' ' : '';
-  const pre = [];                          // 개인기 알림 (결과 메시지 위에 함께 표시)
-  const fl = msg => fail(p, [...pre, msg].join('\n'));
+  const pre = [];                          // 개인기·아이템 알림 (결과 메시지 위에 함께 표시)
+  const fl = msg => die(p, [...pre, msg].join('\n'));
+  if (!p.isAI) { G.hist.push({ ...p.pos }); if (G.hist.length > 24) G.hist.shift(); }
   if (info.bounced) pre.push(`🦘 ${wo}깡충! 한 번 더 뛰었어요`);
   if (info.crossed) { pre.push(`⛰️ ${wo}호랑이가 산을 넘었어요!`); SFX.play('magic'); }
+  // 함정
+  if (info.trap) {
+    const T = info.trap; G.traps = G.traps.filter(t => t !== T);
+    if (T.type === 'shark') { addFx('splash', p.pos, '#ff5555'); SFX.play('shark'); return fl(`🦈 덥석! ${ga}상어에게 물렸어요`); }
+    addFx('ring', p.pos, '#d9a25a'); SFX.play('snare'); pre.push(`🪤 ${ga}덫에 걸려 그 자리에 멈췄어요!`);
+  }
+  const mine = G.traps.find(t => t.type === 'mine' && t.owner !== p.id && Math.hypot(t.x - p.pos.x, t.y - p.pos.y) <= 2);
+  if (mine) {
+    G.traps = G.traps.filter(t => t !== mine);
+    addFx('splash', mine, '#ff8c1a'); addFx('ring', mine, '#ffdd55'); SFX.play('boom');
+    return fl(`💣 펑! ${ga}지뢰를 밟았어요`);
+  }
   if (info.blocked === 'mount') { addFx('ring', p.pos, '#9a8a78'); SFX.play('bump'); }
-  else if (terrain[i] !== WATER) SFX.play('land');
+  else if (terrain[i] !== WATER && !info.trap) SFX.play('land');
   if (terrain[i] === WATER) {
     if (!has(p, 'penguin')) { addFx('splash', p.pos, '#bfe6ff'); SFX.play('splash'); return fl(`💦 풍덩! ${ga}물에 빠졌어요`); }
     addFx('ring', p.pos, '#bfe6ff'); SFX.play('swim');
     pre.push(`🏊 ${wo}펭귄 수영! 물 위에서 버텨요`);
+    if (stg(p) >= 2) { p.swimBoost = [1, 1.15, 1.3][stg(p) - 1]; pre.push(`🌊 물을 박차고 다음 이동 거리 ×${p.swimBoost}`); }
   }
   if (owner[i] === opp) {
     if (has(p, 'fox') && p.tricks > 0) {
@@ -667,7 +1074,7 @@ function resolveMove(p, info) {
     G.flash = { pts, color: p.ch.color, t0: performance.now() };
     addFx('ring', p.pos, p.ch.color);
     if (r.died) addFx('ring', q.pos, '#ff4444');
-    p.path = []; p.start = { ...p.pos }; p.fatigue = 1;
+    p.path = []; p.start = { ...p.pos }; resetSeq(p);
     renderOwner();
     if (!p.isAI) SFX.play(r.stolen ? 'steal' : r.gain > 0 ? 'claim' : 'empty', 0.12);
     else SFX.play(r.stolen ? 'lost' : r.gain > 0 ? 'aiClaim' : 'empty', 0.12);
@@ -676,7 +1083,7 @@ function resolveMove(p, info) {
     const pc = n => (n / totalLand * 100).toFixed(1) + '%';
     const m = [...pre];
     if (!p.isAI) {
-      m.push(r.gain > 0 ? `🎉 +${pc(r.gain)} 땅 차지!` : '둘러싼 땅이 없어요');
+      m.push(r.gain > 0 ? `🎉 +${pc(r.gain)} 땅 차지!` : isProtected(opp) && G.players[opp].wall > 0 ? '🏰 상대 성벽에 막혔어요' : '둘러싼 땅이 없어요');
       if (r.bonus) m.push(`🎋 판다의 넉넉한 품! 둘레 +${pc(r.bonus)}`);
       if (r.stolen) m.push(`⚔️ 상대 땅 ${pc(r.stolen)} 빼앗음`);
       if (r.freed) m.push(`✂️ 끊긴 상대 땅 ${pc(r.freed)}는 빈 땅으로`);
@@ -693,12 +1100,23 @@ function resolveMove(p, info) {
     return;
   }
   p.path.push({ ...p.pos });
-  if (p.path.length >= maxMoves(p)) { SFX.play('fail', 0.15); return fl(`😵 ${ga}${maxMoves(p)}번 안에 못 돌아왔어요`); }
-  if (info.crossed) { p.fatigue = (p.fatigue || 1) * TIGER_TIRE; pre.push('😮‍💨 지쳐서 남은 거리 -25%'); }
+  if (p.path.length >= maxMoves(p)) { SFX.play('fail', 0.15); return fail(p, [...pre, `😵 ${ga}${maxMoves(p)}번 안에 못 돌아왔어요`].join('\n')); }
+  if (info.crossed) { p.fatigue = (p.fatigue || 1) * tireOf(p); pre.push(`😮‍💨 지쳐서 남은 거리 -${Math.round((1 - tireOf(p)) * 100)}%`); }
   if (pre.length) toast(pre.join('\n'));
 }
+// 죽음/물에 빠짐: 🛡️방패가 있으면 한 번 막고 직전 자리로
+function die(p, msg) {
+  if (p.shield > 0) {
+    p.shield--;
+    p.pos = { ...(p.path.length ? p.path[p.path.length - 1] : p.start) };
+    addFx('ring', p.pos, '#7fd4ff'); SFX.play('magic', 0.3);
+    toast(msg + `\n🛡️ 방패가 막아줬어요! 직전 자리에서 계속`);
+    return;
+  }
+  fail(p, msg);
+}
 function fail(p, msg) {
-  p.pos = { ...p.start }; p.path = []; p.fatigue = 1;
+  p.pos = { ...p.start }; p.path = []; resetSeq(p);
   toast(msg);
 }
 
@@ -708,6 +1126,7 @@ function nextTurn() {
   const nxt = 3 - G.current;
   G.current = G.players[nxt].movesLeft > 0 ? nxt : G.current;
   const p = G.players[G.current];
+  G.usedItem = false;
   if (p.isAI) startAI(); else { G.phase = 'aim'; G.power = 0; SFX.play('myTurn'); }
   updateHud();
   setPhaseUI();
@@ -730,12 +1149,82 @@ function startAI() {
   setTimeout(() => {
     if (G !== g || G.over) return;
     const p = G.players[G.current];
+    aiUseItem(p);
     const d = aiDecide(p);
     G.ai = { from: p.angle, to: p.angle + angDiff(p.angle, d.angle), power: d.power, t0: performance.now(), dur: 650 };
     G.phase = 'aiAim';
-    setPhaseUI();
+    setPhaseUI(); updateHud();
   }, 550);
 }
+
+/* ---- 아이템 사용 ---- */
+// 컴퓨터: 새로 출발할 때 가끔(35%) 아이템 하나를 씀. 함정은 내가 자주 지나간 곳 근처에 몰래 설치
+function aiUseItem(p, force) {
+  if (!p.inv.length || p.path.length || (!force && rnd() > 0.35)) return false;
+  const k = (rnd() * p.inv.length) | 0, it = p.inv[k], me = G.players[3 - p.id];
+  if (it === 'wind') {
+    if (me.wind) return false;
+    me.wind = true; p.inv.splice(k, 1);
+    toast('🌪️ 컴퓨터가 돌풍을 일으켰어요!\n내 다음 튕기기 방향이 흔들려요'); SFX.play('wind');
+    return true;
+  }
+  const pt = trapSpot(it, p.id);
+  if (!pt) return false;
+  G.traps.push({ type: it, x: pt.x, y: pt.y, owner: p.id }); p.inv.splice(k, 1);
+  toast('🤫 컴퓨터가 무언가를 몰래 설치했어요...'); SFX.play('sneak');
+  return true;
+}
+function trapOk(type, q, by) {
+  if (q.x < 0.5 || q.y < 0.5 || q.x > W - 0.5 || q.y > H - 0.5) return false;
+  const i = idxOf(q.x, q.y), foe = G.players[3 - by];
+  if (type === 'shark' ? terrain[i] !== WATER : terrain[i] !== LAND || owner[i] !== 0) return false;
+  if (type !== 'shark' && Math.hypot(foe.pos.x - q.x, foe.pos.y - q.y) < 3) return false;   // 상대 돌 바로 옆은 안 돼요
+  return !G.traps.some(t => Math.hypot(t.x - q.x, t.y - q.y) < 1.5);
+}
+function trapSpot(type, by) {
+  const foe = G.players[3 - by];
+  for (let n = 0; n < 80; n++) {
+    let c;
+    if (by === 2 && G.hist.length && rnd() < 0.7) {   // 내가 멈췄던 곳 근처
+      const h = G.hist[(rnd() * G.hist.length) | 0]; c = { x: h.x + gauss() * 2.5, y: h.y + gauss() * 2.5 };
+    } else {                                          // 상대 출발점에서 8~18칸 떨어진 곳
+      const a = rnd() * Math.PI * 2, d = 8 + rnd() * (type === 'shark' ? 18 : 10);
+      c = { x: foe.start.x + Math.cos(a) * d, y: foe.start.y + Math.sin(a) * d };
+    }
+    if (trapOk(type, c, by)) return c;
+  }
+  return null;
+}
+// 나: 아이템 버튼
+function useItem(id) {
+  if (!canAim() || G.usedItem || !(SAVE.items[id] > 0)) return;
+  const p = G.players[1], q = G.players[2], it = ITEMS[id];
+  if (it.place) { G.phase = 'place'; G.placing = id; SFX.play('click'); setPhaseUI(); return; }
+  let msg;
+  if (id === 'wind') { if (q.wind) return toast('이미 돌풍이 불고 있어요'); q.wind = true; msg = '🌪️ 돌풍! 컴퓨터의 다음 튕기기가 흔들려요'; SFX.play('wind'); }
+  else if (id === 'radar') { if (p.radar) return toast('탐지기는 이미 켜져 있어요'); p.radar = true; const n = G.traps.filter(t => t.owner === 2).length; msg = n ? `📡 숨은 함정 ${n}개 발견!` : '📡 탐지기 켜짐! 아직 숨은 함정이 없어요'; }
+  else if (id === 'shield') { p.shield++; msg = '🛡️ 방패 장착! 한 번 죽음을 막아줘요'; }
+  else if (id === 'wall') { p.wall = Math.max(p.wall, 5); msg = '🏰 성벽! 컴퓨터가 5번 움직이는 동안 내 땅은 안전해요'; }
+  else if (id === 'scope') { if (p.scope || has(p, 'chick')) return toast('이미 도착 지점이 보여요'); p.scope = true; msg = '🔭 투시경! 이번 출발 동안 도착 지점이 보여요'; }
+  else if (id === 'drink') { if (p.boost > 1) return toast('이미 마셨어요!'); p.boost = 1.3; msg = '⚡ 에너지 충전! 이번 출발 동안 거리 ×1.3'; }
+  SAVE.items[id]--; saveGame(); G.usedItem = true;
+  if (id !== 'wind') SFX.play('item');
+  toast(msg); updateHud(); setPhaseUI();
+}
+function placeTrap(q) {
+  const id = G.placing, it = ITEMS[id];
+  if (!trapOk(id, q, 1)) {
+    SFX.play('empty');
+    return toast(it.place === 'water' ? '🦈 상어는 물에만 풀 수 있어요' : `${it.icon} 빈 땅(누구의 땅도 아닌 곳)에만 놓을 수 있어요\n(컴퓨터 돌 바로 옆·다른 함정 옆은 안 돼요)`);
+  }
+  G.traps.push({ type: id, x: q.x, y: q.y, owner: 1 });
+  SAVE.items[id]--; saveGame();
+  G.usedItem = true; G.phase = 'aim'; G.placing = null;
+  addFx('ring', q, '#ffffff'); SFX.play('sneak');
+  toast(`${it.icon} ${it.name} 설치 완료! 컴퓨터는 몰라요 🤫`);
+  updateHud(); setPhaseUI();
+}
+function cancelPlace() { if (G && G.phase === 'place') { G.phase = 'aim'; G.placing = null; setPhaseUI(); } }
 
 /* =====================================================================
    렌더링
@@ -851,8 +1340,8 @@ function draw(now) {
     ctx.beginPath(); ctx.arc(P(cur.pos.x), P(cur.pos.y), P(reachOf(cur)), 0, Math.PI * 2); ctx.stroke();
     ctx.setLineDash([]);
   }
-  // 병아리 길잡이 눈: 힘 조절 중 도착 지점 미리 보기
-  if (!G.over && has(cur, 'chick') && (G.phase === 'power' || G.phase === 'aiPower')) {
+  // 병아리 길잡이 눈 / 🔭투시경: 힘 조절 중 도착 지점 미리 보기
+  if (!G.over && (has(cur, 'chick') || cur.scope) && (G.phase === 'power' || G.phase === 'aiPower')) {
     const r = simFor(cur, cur.pos, cur.angle, G.power * reachOf(cur));
     ctx.strokeStyle = 'rgba(255,240,150,.9)'; ctx.lineWidth = P(0.25); ctx.setLineDash([P(0.4), P(0.4)]);
     ctx.beginPath(); ctx.moveTo(P(cur.pos.x), P(cur.pos.y)); ctx.lineTo(P(r.x), P(r.y)); ctx.stroke(); ctx.setLineDash([]);
@@ -889,6 +1378,27 @@ function draw(now) {
     ctx.lineTo(ex + Math.cos(a + 2.2) * P(1.2), ey + Math.sin(a + 2.2) * P(1.2));
     ctx.lineTo(ex + Math.cos(a - 2.2) * P(1.2), ey + Math.sin(a - 2.2) * P(1.2)); ctx.fill();
   }
+  // 함정: 내 함정은 흐리게, 컴퓨터 함정은 📡탐지기가 있을 때만 보임
+  const emojiFont = px => `${Math.round(px)}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (const t of G.traps) {
+    const mineT = t.owner === 1;
+    if (!mineT && !G.players[1].radar) continue;
+    const rr = t.type === 'shark' ? 4 : t.type === 'mine' ? 2 : 1.4;
+    ctx.globalAlpha = mineT ? 0.55 : 0.75 + 0.2 * Math.sin(now / 200);
+    ctx.fillStyle = mineT ? 'rgba(255,255,255,.12)' : 'rgba(255,60,60,.18)';
+    ctx.strokeStyle = mineT ? '#ffffff' : '#ff4040'; ctx.lineWidth = P(0.18); ctx.setLineDash([P(0.5), P(0.35)]);
+    ctx.beginPath(); ctx.arc(P(t.x), P(t.y), P(rr), 0, 7); ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.beginPath(); ctx.arc(P(t.x), P(t.y), P(1.25), 0, 7); ctx.fill();
+    ctx.fillStyle = '#222'; ctx.font = emojiFont(P(1.9)); ctx.fillText(ITEMS[t.type].icon, P(t.x), P(t.y) + P(0.1));
+    ctx.globalAlpha = 1;
+  }
+  if (G.phase === 'place' && G.hover) {
+    const it = ITEMS[G.placing], ok = trapOk(G.placing, G.hover, 1), rr = G.placing === 'shark' ? 4 : G.placing === 'mine' ? 2 : 1.4;
+    ctx.strokeStyle = ok ? '#7dff8a' : '#ff5050'; ctx.lineWidth = P(0.25);
+    ctx.beginPath(); ctx.arc(P(G.hover.x), P(G.hover.y), P(rr), 0, 7); ctx.stroke();
+    ctx.globalAlpha = ok ? 0.95 : 0.5; ctx.fillStyle = '#222'; ctx.font = emojiFont(P(2.2)); ctx.fillText(it.icon, P(G.hover.x), P(G.hover.y)); ctx.globalAlpha = 1;
+  }
   // 효과
   G.fx = G.fx.filter(f => {
     const k = (now - f.t0) / 700; if (k >= 1) return false;
@@ -906,15 +1416,14 @@ function draw(now) {
     let lift = 0;
     if (moving) { const k = clamp((now - G.anim.t0) / G.anim.dur, 0, 1); lift = Math.sin(k * Math.PI) * 1.2; }
     else if (id === G.current && !G.over) lift = (Math.sin(now / 220) + 1) * 0.15;
-    const x = P(pos.x), y = P(pos.y), r = P(1.7);
+    const x = P(pos.x), y = P(pos.y), r = P(1.9);
     ctx.fillStyle = 'rgba(0,0,0,.35)';
     ctx.beginPath(); ctx.ellipse(x, y + r * 0.55, r * 0.95, r * 0.45, 0, 0, 7); ctx.fill();
     const yy = y - P(lift);
-    ctx.fillStyle = p.ch.color; ctx.strokeStyle = '#fff'; ctx.lineWidth = P(0.3);
-    ctx.beginPath(); ctx.arc(x, yy, r, 0, 7); ctx.fill(); ctx.stroke();
-    ctx.font = `${Math.round(r * 1.35)}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(p.ch.emoji, x, yy + r * 0.06);
+    drawToken(ctx, p, x, yy, r);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = P(0.3);
+    ctx.beginPath(); ctx.arc(x, yy, r, 0, 7); ctx.stroke();
+    if (p.shield > 0) { ctx.strokeStyle = 'rgba(127,212,255,.85)'; ctx.lineWidth = P(0.25); ctx.beginPath(); ctx.arc(x, yy, r + P(0.45), 0, 7); ctx.stroke(); }
   }
 }
 function animPos(now) {
@@ -945,9 +1454,9 @@ function drawDial() {
   dctx.lineTo(c + Math.cos(a + 2.6) * R * 0.22 + Math.cos(a) * tip * 0.75, c + Math.sin(a + 2.6) * R * 0.22 + Math.sin(a) * tip * 0.75);
   dctx.lineTo(c + Math.cos(a - 2.6) * R * 0.22 + Math.cos(a) * tip * 0.75, c + Math.sin(a - 2.6) * R * 0.22 + Math.sin(a) * tip * 0.75);
   dctx.fill();
-  dctx.fillStyle = '#fff'; dctx.beginPath(); dctx.arc(c, c, R * 0.2, 0, 7); dctx.fill();
-  dctx.font = `${Math.round(R * 0.26)}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;
-  dctx.textAlign = 'center'; dctx.textBaseline = 'middle'; dctx.fillText(p.ch.emoji, c, c + 1);
+  dctx.fillStyle = '#fff'; dctx.beginPath(); dctx.arc(c, c, R * 0.25, 0, 7); dctx.fill();
+  drawToken(dctx, p, c, c, R * 0.22);
+  dctx.textAlign = 'center'; dctx.textBaseline = 'middle';
   const deg = Math.round(((-a * 180 / Math.PI) % 360 + 360) % 360); // 수학 좌표(위쪽이 +)
   dctx.fillStyle = '#ffffffcc'; dctx.font = `bold ${Math.round(R * 0.15)}px sans-serif`;
   dctx.fillText(deg + '°', c, c + R * 0.42);
@@ -961,29 +1470,30 @@ function loop(now) {
   requestAnimationFrame(loop);
   if (!G || document.getElementById('game').classList.contains('hidden')) return;
   const p = G.players[G.current];
-  if (G.phase === 'power') G.power = tri(now - G.powerT0, p.ch.period);
+  if (G.phase === 'power') G.power = tri(now - G.powerT0, p.st.period);
   else if (G.phase === 'aiAim') {
     const k = clamp((now - G.ai.t0) / G.ai.dur, 0, 1), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
     p.angle = G.ai.from + (G.ai.to - G.ai.from) * e;
     // 막대가 올라가는 구간에서 정확히 목표 힘에 멈추는 시간 (약한 힘이면 한 바퀴 더 돌고 멈춤)
-    if (k >= 1) { G.phase = 'aiPower'; G.ai.t0 = now; SFX.chargeStart(true); G.ai.T = G.ai.power * p.ch.period / 2 + (G.ai.power < 0.5 ? p.ch.period : 0); }
+    if (k >= 1) { G.phase = 'aiPower'; G.ai.t0 = now; SFX.chargeStart(true); G.ai.T = G.ai.power * p.st.period / 2 + (G.ai.power < 0.5 ? p.st.period : 0); }
   } else if (G.phase === 'aiPower') {
     const t = now - G.ai.t0;
-    G.power = tri(t, p.ch.period);
+    G.power = tri(t, p.st.period);
     if (t >= G.ai.T) { G.power = G.ai.power; launch(p, p.angle, G.ai.power); }
   } else if (G.phase === 'moving') {
     const a = G.anim;
     if (now - a.t0 >= a.dur) {
       a.p.pos = { ...a.to };
       const ii = idxOf(a.p.pos.x, a.p.pos.y);
-      if (!a.bounced && has(a.p, 'rabbit') && (terrain[ii] === WATER || owner[ii] === 3 - a.p.id)) {
-        // 토끼: 위험한 곳이면 같은 방향으로 4칸 더 깡충
-        const r = sim(a.p.pos, a.angle, 4);
+      if (!a.bounced && !a.trap && has(a.p, 'rabbit') && (terrain[ii] === WATER || owner[ii] === 3 - a.p.id)) {
+        // 토끼: 위험한 곳이면 같은 방향으로 더 깡충 (단계별 3/4/6칸)
+        const r = travel(a.p, a.p.pos, a.angle, bounceOf(a.p));
         addFx('ring', a.p.pos, '#ffffff'); SFX.play('pop');
-        G.anim = { ...a, from: { ...a.p.pos }, to: { x: r.x, y: r.y }, t0: now, dur: 320, bounced: true, blocked: r.blocked || a.blocked };
+        G.anim = { ...a, from: { ...a.p.pos }, to: { x: r.x, y: r.y }, t0: now, dur: 320, bounced: true, blocked: r.blocked || a.blocked, trap: r.trap };
       } else {
         G.anim = null; G.phase = 'wait';
         resolveMove(a.p, a);
+        const foe = G.players[3 - a.p.id]; if (foe.wall > 0) foe.wall--;   // 🏰 성벽은 상대가 움직일 때마다 1씩 줄어요
         updateHud(); setPhaseUI();
         const g = G;
         setTimeout(() => { if (G === g && !G.over) nextTurn(); }, 750);
@@ -1071,6 +1581,15 @@ const SFX = (() => {
                    notes([784, 1047], t + 0.6, 0.15, { type: 'triangle', vol: 0.22, dur: 0.6 });
                    notes([1568, 2093], t + 0.6, 0.15, { type: 'square', vol: 0.04, dur: 0.5 }); },
     lose:   t => notes([392, 370, 349, 294], t, 0.28, { type: 'sawtooth', vol: 0.07, dur: 0.45 }),
+    boom:   t => { noise(t, 0.8, { f: 1200, to: 60, vol: 0.6 }); tone(110, t, 0.6, { type: 'square', to: 30, vol: 0.18 }); },
+    shark:  t => { noise(t, 0.45, { f: 2600, to: 300, vol: 0.35 }); tone(150, t + 0.08, 0.2, { type: 'sawtooth', to: 70, vol: 0.14 }); tone(150, t + 0.3, 0.2, { type: 'sawtooth', to: 60, vol: 0.14 }); },
+    snare:  t => { noise(t, 0.08, { type: 'highpass', f: 3000, vol: 0.25 }); tone(1600, t, 0.05, { type: 'square', vol: 0.08 }); tone(500, t + 0.05, 0.25, { type: 'square', to: 160, vol: 0.1 }); },
+    wind:   t => noise(t, 1.0, { type: 'bandpass', f: 300, to: 1500, q: 3, vol: 0.4, attack: 0.3 }),
+    sneak:  t => notes([392, 330], t, 0.13, { vol: 0.07, dur: 0.2 }),
+    item:   t => notes([660, 990], t, 0.07, { type: 'triangle', vol: 0.15, dur: 0.2 }),
+    coin:   t => { tone(988, t, 0.08, { type: 'square', vol: 0.05 }); tone(1319, t + 0.07, 0.35, { type: 'square', vol: 0.05 }); },
+    evolve: t => { notes([523, 659, 784, 1047, 1319, 1568, 2093], t, 0.09, { type: 'triangle', vol: 0.18, dur: 0.4 });
+                   notes([1047, 1568, 2093], t + 0.75, 0.0, { type: 'triangle', vol: 0.12, dur: 0.9 }); },
   };
   return {
     unlock: ensure,
@@ -1129,8 +1648,10 @@ function toast(msg) {
 function setupHud() {
   for (let id = 1; id <= 2; id++) {
     const p = G.players[id], el = $('pc' + id);
-    el.querySelector('.em').textContent = p.ch.emoji;
-    el.querySelector('.p4').style.display = maxMoves(p) === 4 ? '' : 'none';
+    el.querySelector('.em').innerHTML = artImg(p.ch.id, stg(p));
+    el.querySelector('.em').title = `Lv${p.st.lv} ${p.st.name}`;
+    el.querySelector('.p4').style.display = maxMoves(p) >= 4 ? '' : 'none';
+    el.querySelector('.p5').style.display = maxMoves(p) >= 5 ? '' : 'none';
     el.querySelector('.pct').style.color = shade(p.ch.color, 0.35);
   }
 }
@@ -1138,25 +1659,49 @@ function updateHud() {
   for (let id = 1; id <= 2; id++) {
     const p = G.players[id], el = $('pc' + id);
     p.owned = countOwned(id);
-    el.querySelector('.nm').textContent = (id === 1 ? '나 · ' : '컴퓨터 · ') + p.ch.name + (id === 2 ? ` (${LEVELS[G.level].name})` : '') +
+    el.querySelector('.nm').textContent = (id === 1 ? '나 · ' : '컴퓨터 · ') + `Lv${p.st.lv} ${p.st.name}` + (id === 2 ? ` (${LEVELS[G.level].name})` : '') +
       ` · ${p.ch.skill.icon}` + (has(p, 'fox') ? `×${p.tricks}` : '');
     el.querySelector('.nm').title = p.ch.skill.name + ': ' + p.ch.skill.desc;
     el.querySelector('.pct').textContent = (p.owned / totalLand * 100).toFixed(1) + '%';
     el.querySelectorAll('.pips span').forEach((s, k) => s.classList.toggle('on', k < p.path.length));
     el.querySelector('.reach').textContent = Math.round(reachOf(p)) + '칸';
+    el.querySelector('.buffs').textContent = (p.shield ? '🛡️' + (p.shield > 1 ? p.shield : '') : '') + (p.wall ? '🏰' + p.wall : '') +
+      (p.boost > 1 ? '⚡' : '') + (p.scope ? '🔭' : '') + (p.radar ? '📡' : '') + (p.wind ? '🌪️' : '') + (p.swimBoost > 1 ? '🌊' : '');
     el.classList.toggle('active', G.current === id && !G.over);
   }
   $('turnText').textContent = G.over ? '게임 끝!' : G.current === 1 ? '🙋 나의 차례' : '🤖 컴퓨터 차례';
   $('movesText').textContent = `남은 기회 나 ${G.players[1].movesLeft} · 컴 ${G.players[2].movesLeft}`;
 }
+function renderItems() {
+  const box = $('items'); box.innerHTML = '';
+  if (!G || G.over) return;
+  for (const [id, it] of Object.entries(ITEMS)) {
+    const n = SAVE.items[id] | 0;
+    if (n <= 0) continue;
+    const b = document.createElement('button');
+    b.textContent = `${it.icon}${n > 1 ? n : ''}`;
+    b.title = `${it.name}: ${it.desc}`;
+    const placingThis = G.phase === 'place' && G.placing === id;
+    b.classList.toggle('on', placingThis);
+    b.disabled = !placingThis && (!canAim() || G.usedItem);
+    b.addEventListener('mousedown', e => e.preventDefault());
+    b.onclick = () => { if (placingThis) cancelPlace(); else useItem(id); };
+    box.appendChild(b);
+  }
+}
 function setPhaseUI() {
   const me = G.current === 1;
   actBtn.classList.toggle('stop', G.phase === 'power');
-  if (G.phase === 'aim' && me) {
+  renderItems();
+  if (G.phase === 'place') {
+    const it = ITEMS[G.placing];
+    actBtn.disabled = false; actBtn.textContent = '✖ 설치 취소';
+    $('hint').textContent = `📍 지도에서 ${it.icon} ${it.name}을(를) 놓을 곳을 누르세요 (${it.place === 'water' ? '물' : '빈 땅'})`;
+  } else if (G.phase === 'aim' && me) {
     actBtn.disabled = false; actBtn.textContent = '💪 힘 조절 시작';
     const p = G.players[1];
     $('hint').textContent = p.path.length === 0
-      ? `📍 내 땅 어디든 눌러(또는 돌을 끌어) 출발 위치 선택 · 개인기 ${p.ch.skill.icon} ${p.ch.skill.name}`
+      ? `📍 내 땅 어디든 눌러(또는 돌을 끌어) 출발 위치 선택 · 개인기 ${p.ch.skill.icon} ${p.ch.skill.name}` + (G.usedItem ? '' : Object.keys(ITEMS).some(k => SAVE.items[k] > 0) ? ' · 🎒 아이템 1개 사용 가능' : '')
       : `${p.path.length + 1}번째 이동 · 지쳐서 최대 ${Math.round(reachOf(p))}칸 · ${maxMoves(p) - p.path.length}번 안에 내 땅으로!`;
   } else if (G.phase === 'power') {
     actBtn.disabled = false; actBtn.textContent = '✋ 멈춰!';
@@ -1215,6 +1760,7 @@ const ownAt = q => q.x >= 0 && q.y >= 0 && q.x < W && q.y < H && owner[idxOf(q.x
 function placeStone(q) { const p = G.players[1]; p.pos = { x: q.x, y: q.y }; p.start = { x: q.x, y: q.y }; }
 cv.addEventListener('pointerdown', e => {
   if (G && G.phase === 'power') { stopPower(); return; }
+  if (G && G.phase === 'place') { placeTrap(evCell(e)); return; }
   if (!canAim()) return;
   cv.setPointerCapture(e.pointerId);
   const q = evCell(e), p = G.players[1];
@@ -1224,6 +1770,7 @@ cv.addEventListener('pointerdown', e => {
 cv.addEventListener('pointermove', e => {
   if (!G) return;
   const q = evCell(e), p = G.players[1];
+  if (G.phase === 'place') { G.hover = q; cv.style.cursor = 'copy'; return; }
   if (!mapPtr) {  // 마우스 커서 모양
     cv.style.cursor = canRelocate() && Math.hypot(q.x - p.pos.x, q.y - p.pos.y) < 2.4 ? 'grab' : canRelocate() && ownAt(q) ? 'pointer' : 'crosshair';
     return;
@@ -1249,11 +1796,11 @@ cv.addEventListener('pointercancel', () => { mapPtr = null; });
 function startPower() { if (!canAim()) return; G.phase = 'power'; G.powerT0 = performance.now(); SFX.chargeStart(); setPhaseUI(); }
 function stopPower() {
   if (!G || G.phase !== 'power' || G.current !== 1) return;
-  const pw = tri(performance.now() - G.powerT0, G.players[1].ch.period);
+  const pw = tri(performance.now() - G.powerT0, G.players[1].st.period);
   G.power = pw;
   launch(G.players[1], G.players[1].angle, pw);
 }
-actBtn.addEventListener('click', () => { if (!G) return; if (G.phase === 'aim') startPower(); else if (G.phase === 'power') stopPower(); });
+actBtn.addEventListener('click', () => { if (!G) return; if (G.phase === 'place') cancelPlace(); else if (G.phase === 'aim') startPower(); else if (G.phase === 'power') stopPower(); });
 $('bar').addEventListener('pointerdown', () => { if (G && G.phase === 'power') stopPower(); else if (canAim()) startPower(); });
 
 // 게임 버튼이 포커스를 가져가 스페이스바가 두 번 눌리는 것을 방지
@@ -1261,6 +1808,7 @@ for (const id of ['actBtn', 'menuBtn', 'muteBtn']) $(id).addEventListener('mouse
 window.addEventListener('keydown', e => {
   if (!G || $('game').classList.contains('hidden') || e.target.tagName === 'BUTTON') return;
   if (e.code === 'KeyM') { toggleMute(); return; }
+  if (e.code === 'Escape') { cancelPlace(); return; }
   if (e.code === 'Space' || e.code === 'Enter') {
     e.preventDefault();
     if (G.phase === 'aim') startPower(); else if (G.phase === 'power') stopPower();
@@ -1272,15 +1820,50 @@ window.addEventListener('keydown', e => {
 });
 
 /* ---- 결과 ---- */
+// 게임이 끝나면 경험치·코인 지급 (한 판에 한 번)
+function grantRewards() {
+  const a = G.players[1], b = G.players[2], L = G.level;
+  const pct = a.owned / totalLand * 100;
+  const res = a.owned > b.owned ? 'win' : a.owned < b.owned ? 'lose' : 'draw';
+  const xp = Math.round((pct * 2 + (res === 'win' ? REWARD.winXp[L] : res === 'draw' ? REWARD.winXp[L] / 2 : 0)) * REWARD.mul[L]);
+  let coins = (res === 'win' ? REWARD.coin[L] : res === 'draw' ? 20 : 10) + Math.floor(pct);
+  const c = SAVE.chars[a.ch.id], lv0 = c.lv, st0 = stageOf(lv0);
+  if (c.lv < MAX_LV) {
+    c.xp += xp;
+    while (c.lv < MAX_LV && c.xp >= xpNeed(c.lv)) { c.xp -= xpNeed(c.lv); c.lv++; }
+    if (c.lv >= MAX_LV) c.xp = 0;
+  }
+  const ups = c.lv - lv0, st = stageOf(c.lv);
+  const bonus = ups * 20 + (st - st0) * 100;
+  SAVE.coins += coins + bonus; saveGame();
+  return { res, xp, coins, bonus, lv0, lv: c.lv, ups, st0, st, cur: c.xp };
+}
 function showResult() {
   const a = G.players[1], b = G.players[2];
   const pa = a.owned / totalLand * 100, pb = b.owned / totalLand * 100;
-  $('resTitle').textContent = a.owned > b.owned ? '🎉 승리!' : a.owned < b.owned ? '😢 패배…' : '🤝 무승부';
-  SFX.play(a.owned >= b.owned ? 'win' : 'lose');
+  if (!G.reward) G.reward = grantRewards();
+  const rw = G.reward;
+  $('resTitle').textContent = rw.res === 'win' ? '🎉 승리!' : rw.res === 'lose' ? '😢 패배…' : '🤝 무승부';
+  SFX.play(rw.res !== 'lose' ? 'win' : 'lose');
   $('resSub').textContent = `${LEVELS[G.level].name} · ${MAPS[G.cfg.map].name}`;
-  $('resEm1').textContent = a.ch.emoji; $('resEm2').textContent = b.ch.emoji;
+  $('resEm1').innerHTML = artImg(a.ch.id, rw.st); $('resEm2').innerHTML = artImg(b.ch.id, stg(b));
   $('resP1').textContent = pa.toFixed(1) + '%'; $('resP2').textContent = pb.toFixed(1) + '%';
+  const names = STAGE_NAMES[a.ch.id];
+  let h = '';
+  if (rw.st > rw.st0) {
+    h += `<div class="evoshow">${artImg(a.ch.id, rw.st)}✨ 진화! ${names[rw.st0 - 1]} → ${names[rw.st - 1]}</div>`;
+    SFX.play('evolve', 1.6);
+  }
+  h += `🪙 코인 <b>+${rw.coins + rw.bonus}</b>${rw.bonus ? ` <small>(성장 보너스 +${rw.bonus})</small>` : ''} · 보유 ${SAVE.coins}<br>`;
+  if (rw.lv0 >= MAX_LV) h += `⭐ ${names[rw.st - 1]} Lv${MAX_LV} — 최고 레벨!`;
+  else {
+    h += `⭐ 경험치 +${rw.xp}` + (rw.ups ? ` · <b style="color:#9ff0a8">레벨 업! Lv${rw.lv0} → Lv${rw.lv}</b>` : '') + '<br>';
+    h += rw.lv >= MAX_LV ? `🏆 Lv${MAX_LV} 달성 — 최고 레벨!`
+      : `Lv${rw.lv} ${names[rw.st - 1]} <span class="xpbar"><i style="width:${(rw.cur / xpNeed(rw.lv) * 100).toFixed(0)}%"></i></span><small style="color:var(--muted)">${rw.cur} / ${xpNeed(rw.lv)}</small>`;
+  }
+  $('resReward').innerHTML = h;
   $('result').classList.remove('hidden');
+  if (rw.ups || rw.coins) SFX.play('coin', 1.1);
 }
 $('againBtn').addEventListener('click', () => { $('result').classList.add('hidden'); newGame({ ...G.cfg }); });
 $('toMenuBtn').addEventListener('click', () => { $('result').classList.add('hidden'); showMenu(); });
@@ -1323,16 +1906,48 @@ function buildMenu() {
   for (const C of CHARS) {
     const b = document.createElement('button');
     b.className = 'opt charopt' + (sel.char === C.id ? ' sel' : '');
-    const speed = C.period < 1400 ? '빠름 😰' : C.period < 1900 ? '보통' : '느림 😌';
-    const statRow = (k, v, col) => `<div class="stat"><span class="k">${k}</span><span class="bar10"><i style="width:${v * 10}%;background:${col}"></i></span></div>`;
-    b.innerHTML = `<div class="em">${C.emoji}</div><div class="nmrow"><span class="dot" style="background:${C.color}"></span>${C.name}</div>` +
-      statRow('거리', C.range, '#ff9f43') + statRow('지구력', C.stamina, '#4cd964') +
+    const sv = SAVE.chars[C.id], st = statsFor(C, sv.lv), pp = { ch: C, st, path: [], fatigue: 1 };
+    const speed = st.period < 1400 ? '빠름 😰' : st.period < 1900 ? '보통' : '느림 😌';
+    const grow = (sv.lv - 1) * 0.25;   // 레벨마다 막대 조금씩 길어짐
+    const statRow = (k, v, col) => `<div class="stat"><span class="k">${k}</span><span class="bar10"><i style="width:${Math.min(100, v * 10)}%;background:${col}"></i></span></div>`;
+    const MM = maxMoves(pp), legs = [...Array(MM).keys()];
+    const evo = [1, 2, 3].map(s => `<div class="${s > st.stage ? 'lock' : s === st.stage ? 'cur' : ''}">${artImg(C.id, s)}${s > st.stage ? '🔒 ' : ''}Lv${EVO_LV[s - 1]}</div>`).join('');
+    b.innerHTML = artImg(C.id, st.stage, 'art') + `<div class="nmrow"><span class="dot" style="background:${C.color}"></span>${st.name}</div>` +
+      `<div class="lvrow"><b>Lv${sv.lv}</b>` + (sv.lv >= MAX_LV ? ' 최고 레벨!' : `<span class="xpbar"><i style="width:${(sv.xp / xpNeed(sv.lv) * 100).toFixed(0)}%"></i></span>${sv.xp}/${xpNeed(sv.lv)}`) + '</div>' +
+      statRow('거리', C.range + grow, '#ff9f43') + statRow('지구력', C.stamina + grow, '#4cd964') +
       `<div class="stat"><span class="k">막대</span>${speed}</div>` +
-      `<div class="legs">${C.id === 'unicorn' ? '1→2→3→4번' : '1→2→3번'}: <b>${(C.id === 'unicorn' ? [0, 1, 2, 3] : [0, 1, 2]).map(k => Math.round(reachK(C, k))).join(' → ')}</b>칸</div>` +
+      `<div class="legs">${legs.map(k => k + 1).join('→')}번: <b>${legs.map(k => Math.round(reachAt(pp, k, 1))).join(' → ')}</b>칸</div>` +
       `<div class="cdesc">${C.desc}</div>` +
-      `<div class="skill">${C.skill.icon} <b>${C.skill.name}</b><br>${C.skill.desc}</div>`;
+      `<div class="skill">${C.skill.icon} <b>${C.skill.name}</b><br>${C.skill.desc}<br><span class="now">▶ 지금: ${C.skill.up[st.stage - 1]}</span>` +
+      (st.stage < 3 ? `<br>🔒 Lv${EVO_LV[st.stage]}: ${C.skill.up[st.stage]}` : '') + '</div>' +
+      `<div class="evo">${evo}</div>`;
     b.onclick = () => { sel.char = C.id; buildMenu(); };
     ch.appendChild(b);
+  }
+  buildShop();
+}
+function updateCoins() { $('coinTop').textContent = `🪙 ${SAVE.coins} 코인`; $('coinShop').textContent = `🪙 ${SAVE.coins}`; }
+function buildShop() {
+  updateCoins();
+  const box = $('shopOpts'); box.innerHTML = '';
+  for (const [g, title] of Object.entries(ITEM_GROUPS)) {
+    box.insertAdjacentHTML('beforeend', `<div class="shopgrp">${title}</div>`);
+    const grid = document.createElement('div'); grid.className = 'shop';
+    for (const [id, it] of Object.entries(ITEMS)) {
+      if (it.grp !== g) continue;
+      const n = SAVE.items[id] | 0, d = document.createElement('div');
+      d.className = 'shopitem';
+      d.innerHTML = `<div class="ic">${it.icon}</div><div class="bd"><div class="t">${it.name}<span class="own">${n ? `· ${n}개 있음` : ''}</span></div>` +
+        `<div class="d">${it.desc}</div><button ${SAVE.coins < it.price ? 'disabled' : ''}>🪙 ${it.price} 사기</button></div>`;
+      d.querySelector('button').onclick = e => {
+        e.stopPropagation();
+        if (SAVE.coins < it.price) return;
+        SAVE.coins -= it.price; SAVE.items[id] = n + 1; saveGame();
+        SFX.play('coin'); buildShop();
+      };
+      grid.appendChild(d);
+    }
+    box.appendChild(grid);
   }
 }
 $('rerollBtn').addEventListener('click', () => { sel.seeds[sel.map] = newSeed(); buildMenu(); });
